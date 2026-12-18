@@ -1,0 +1,2287 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>חדו״א 1 · מרכז הלמידה — הגדרות, משפטים, הוכחות, תרגילים ודף סיכום</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/assistant@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/assistant@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/assistant@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/heebo@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/heebo@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/heebo@5/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<style>
+:root{
+  --violet:#7C5CFF; --violet2:#B49BFF; --cyan:#22D3EE; --amber:#FFB020; --magenta:#FF4D9D;
+  --lime:#9BE832; --blue:#5AA9FF; --ok:#34D399; --warnc:#FBBF24; --bad:#FF6B6B; --info:#60A5FA;
+  --bg:#070611; --bg2:#0E0B20; --surf:rgba(24,20,52,.72); --surf2:rgba(34,28,72,.55); --surf3:rgba(46,38,96,.45);
+  --line:rgba(160,140,255,.20); --line2:rgba(160,140,255,.34);
+  --ink:#EFECFF; --mut:#ABA5D4; --dim:#7E79AB; --scrim:rgba(4,3,12,.72);
+  --fs:1; --hh:64px; --shadow:0 18px 48px rgba(3,2,12,.55);
+}
+[data-theme="light"]{
+  --violet:#5B37E8; --violet2:#7C5CFF; --cyan:#0E7490; --amber:#B45309; --magenta:#BE185D;
+  --lime:#4D7C0F; --blue:#1D4ED8; --ok:#047857; --warnc:#A16207; --bad:#C62828; --info:#1D4ED8;
+  --bg:#F4F0E7; --bg2:#FBF8F2; --surf:rgba(255,255,255,.88); --surf2:rgba(255,253,248,.9); --surf3:rgba(245,240,255,.85);
+  --line:rgba(70,45,150,.16); --line2:rgba(70,45,150,.3);
+  --ink:#1A1533; --mut:#4C4570; --dim:#7B7498; --scrim:rgba(30,20,60,.4);
+  --shadow:0 16px 40px rgba(60,40,120,.14);
+}
+*{box-sizing:border-box}
+html{font-size:calc(16px * var(--fs));scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Assistant','Heebo','Segoe UI',Arial,sans-serif;line-height:1.85;letter-spacing:.005em;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,.serif,.brand-txt b{font-family:'Heebo','Assistant',sans-serif;letter-spacing:-.015em}
+button,input,select,textarea{font-family:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none}
+::selection{background:var(--violet);color:#fff}
+*{scrollbar-width:thin;scrollbar-color:var(--violet) transparent}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:linear-gradient(180deg,var(--bg2),var(--bg));border-radius:20px}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--violet),var(--magenta));border-radius:20px;border:3px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--cyan),var(--violet));background-clip:padding-box}
+/* בידוד כיווניות וריווח למתמטיקה ומספרים בתוך עברית */
+.katex{direction:ltr;unicode-bidi:isolate;font-size:1.04em}
+.katex-display{direction:ltr;unicode-bidi:isolate;margin:1.1em 0;padding:.65em .85em;border-radius:10px;background:color-mix(in srgb,var(--surf3) 65%,transparent);border:1px solid var(--line);overflow-x:auto;overflow-y:hidden}
+.ro b,.ctl-l b,.tnum,.q-n,.mmeta span{unicode-bidi:isolate}
+b,strong{color:var(--ink);font-weight:700}
+.bg{position:fixed;inset:0;z-index:-3;background:
+  radial-gradient(900px 620px at 88% -6%,rgba(124,92,255,.30),transparent 62%),
+  radial-gradient(760px 560px at 6% 8%,rgba(34,211,238,.16),transparent 60%),
+  radial-gradient(1000px 700px at 50% 108%,rgba(255,77,157,.16),transparent 62%),
+  linear-gradient(180deg,var(--bg),var(--bg2) 55%,var(--bg))}
+[data-theme="light"] .bg{background:
+  radial-gradient(900px 620px at 88% -6%,rgba(124,92,255,.20),transparent 62%),
+  radial-gradient(760px 560px at 6% 8%,rgba(14,116,144,.12),transparent 60%),
+  radial-gradient(1000px 700px at 50% 108%,rgba(190,24,93,.10),transparent 62%),
+  linear-gradient(180deg,var(--bg),var(--bg2) 55%,var(--bg))}
+.aurora{position:fixed;inset:-20%;z-index:-2;pointer-events:none;filter:blur(70px);opacity:.5}
+.aurora i{position:absolute;display:block;border-radius:50%;mix-blend-mode:screen}
+[data-theme="light"] .aurora{opacity:.26;filter:blur(80px)}
+[data-theme="light"] .aurora i{mix-blend-mode:multiply}
+.a1{width:44vw;height:44vw;background:radial-gradient(circle,rgba(124,92,255,.55),transparent 66%);top:2%;right:-6%;animation:drift1 26s ease-in-out infinite}
+.a2{width:38vw;height:38vw;background:radial-gradient(circle,rgba(34,211,238,.42),transparent 66%);top:44%;left:-8%;animation:drift2 32s ease-in-out infinite}
+.a3{width:34vw;height:34vw;background:radial-gradient(circle,rgba(255,77,157,.4),transparent 66%);bottom:-6%;right:26%;animation:drift3 38s ease-in-out infinite}
+@keyframes drift1{50%{transform:translate3d(-7vw,6vh,0) scale(1.14)}}
+@keyframes drift2{50%{transform:translate3d(8vw,-7vh,0) scale(1.1)}}
+@keyframes drift3{50%{transform:translate3d(-5vw,-8vh,0) scale(1.16)}}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.3;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='.5'/></svg>")}
+[data-theme="light"] .grain{opacity:.16}
+.hdr{position:fixed;top:0;left:0;right:0;height:var(--hh);z-index:60;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(16px) saturate(1.3);border-bottom:1px solid var(--line)}
+.hdr-in{max-width:1420px;margin:0 auto;height:100%;padding:0 18px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);flex-shrink:0;text-decoration:none}
+.brand-mark{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:1.4rem;font-weight:700;color:#fff;background:linear-gradient(140deg,var(--violet),var(--magenta) 60%,var(--amber));box-shadow:0 6px 20px rgba(124,92,255,.45)}
+.brand-txt b{display:block;font-size:1.06rem;line-height:1.15}
+.brand-txt small{display:block;color:var(--dim);font-size:.68rem}
+.nav{display:flex;gap:2px;margin-inline-start:6px;align-items:center}
+.nav-link{padding:7px 10px;border-radius:10px;font-size:.86rem;font-weight:600;color:var(--mut);transition:.18s;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.nav-link:hover{color:var(--ink);background:var(--surf3)}
+.nav-link.on{color:var(--ink);background:linear-gradient(140deg,rgba(124,92,255,.30),rgba(255,77,157,.18));box-shadow:inset 0 0 0 1px var(--line2)}
+.nav-link.sum{color:var(--amber)}
+.nav-badge{font-size:.66rem;font-family:'JetBrains Mono',monospace;background:var(--surf3);border:1px solid var(--line2);padding:1px 6px;border-radius:99px;color:var(--ink)}
+.hdr-tools{margin-inline-start:auto;display:flex;align-items:center;gap:8px}
+.search{position:relative;display:flex;align-items:center}
+.search input{width:190px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surf2);padding:0 30px 0 28px;font-size:.84rem;outline:none;transition:.2s}
+.search input:focus{border-color:var(--violet);width:230px;box-shadow:0 0 0 3px rgba(124,92,255,.18)}
+.search .si{position:absolute;right:10px;color:var(--dim);font-size:.85rem;pointer-events:none}
+.search button{position:absolute;left:6px;width:22px;height:22px;border-radius:6px;color:var(--dim);font-size:.75rem}
+.search button:hover{color:var(--bad);background:var(--surf3)}
+.fs{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.fs button{width:30px;height:34px;font-size:.76rem;font-weight:700;color:var(--mut)}
+.fs button:hover{background:var(--surf3);color:var(--ink)}
+.ib{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surf2);display:grid;place-items:center;font-size:.95rem;transition:.18s}
+.ib:hover{border-color:var(--violet);transform:translateY(-1px)}
+.ring{position:relative;width:38px;height:38px;display:grid;place-items:center;flex-shrink:0}
+.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ring span{font-size:.6rem;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--mut)}
+.burger{display:none;width:38px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surf2);font-size:1.05rem}
+.scrollbar{position:absolute;bottom:-1px;left:0;right:0;height:2px}
+.scrollbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--magenta),var(--amber));box-shadow:0 0 12px rgba(124,92,255,.7)}
+.wrap{max-width:1340px;margin:0 auto;padding:0 22px}
+section{scroll-margin-top:calc(var(--hh) + 18px)}
+.sec-head{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin:0 0 22px}
+.sec-head h2{font-size:clamp(1.5rem,3vw,2.1rem);margin:0;font-weight:800;letter-spacing:-.015em}
+.sec-head p{margin:0;color:var(--mut);font-size:.95rem;max-width:64ch}
+.kicker{display:inline-flex;align-items:center;gap:7px;font-size:.72rem;font-weight:700;letter-spacing:.14em;color:var(--cyan);padding:5px 11px;border-radius:99px;border:1px solid var(--line2);background:var(--surf2)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;font-weight:700;font-size:.88rem;border:1px solid var(--line2);background:var(--surf2);color:var(--ink);transition:.18s}
+.btn:hover{transform:translateY(-2px);border-color:var(--violet);box-shadow:0 10px 26px rgba(124,92,255,.25)}
+.btn.primary{background:linear-gradient(135deg,var(--violet),var(--magenta));border-color:transparent;color:#fff;box-shadow:0 12px 30px rgba(124,92,255,.35)}
+.btn.gold{background:linear-gradient(135deg,var(--amber),var(--magenta));border-color:transparent;color:#1a1024}
+.btn.ok-btn{background:color-mix(in srgb,var(--ok) 18%,transparent);border-color:color-mix(in srgb,var(--ok) 55%,transparent);color:var(--ok)}
+.btn.danger{border-color:color-mix(in srgb,var(--bad) 50%,transparent);color:var(--bad)}
+.btn.danger:hover{background:color-mix(in srgb,var(--bad) 15%,transparent);border-color:var(--bad)}
+.btn.ghost{background:transparent}
+.btn.sm{padding:7px 12px;font-size:.8rem;border-radius:10px}
+.hidden{display:none !important}
+.hero{position:relative;padding:calc(var(--hh) + 54px) 0 46px}
+.hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.hero h1{font-size:clamp(2.3rem,5.4vw,3.9rem);line-height:1.1;margin:14px 0 12px;font-weight:800;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--cyan),var(--violet2) 40%,var(--magenta) 70%,var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:1.05rem;color:var(--mut);max-width:58ch;margin:0 0 20px}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surf);min-width:96px}
+.stat b{display:block;font-family:'JetBrains Mono',monospace;font-size:1.35rem;line-height:1.2}
+.stat small{color:var(--dim);font-size:.74rem}
+.hero-art{position:relative;border-radius:22px;border:1px solid var(--line2);background:var(--surf);box-shadow:var(--shadow);overflow:hidden}
+.hero-art canvas{display:block;width:100%;height:clamp(260px,32vw,380px)}
+.hero-art .tag{position:absolute;top:12px;right:14px;font-size:.72rem;color:var(--mut);background:var(--scrim);padding:4px 10px;border-radius:99px;border:1px solid var(--line)}
+.glyphs{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.glyphs span{position:absolute;font-family:'Heebo',sans-serif;font-weight:700;color:var(--violet2);opacity:.12;font-size:clamp(2rem,5vw,4.4rem);animation:float 18s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-26px) rotate(6deg)}}
+.reveal{opacity:0;transform:translateY(22px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.map-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(244px,1fr));gap:16px}
+.mcard{position:relative;text-align:right;padding:18px;border-radius:18px;border:1px solid var(--line);background:var(--surf);overflow:hidden;transition:.22s;box-shadow:0 6px 18px rgba(3,2,12,.18);display:block;width:100%}
+.mcard::before{content:'';position:absolute;top:0;right:0;left:0;height:3px;background:var(--c)}
+.mcard::after{content:'';position:absolute;inset:auto -30% -60% auto;width:180px;height:180px;border-radius:50%;background:var(--c);opacity:.12;filter:blur(28px);transition:.3s}
+.mcard:hover{transform:translateY(-4px);border-color:var(--c);box-shadow:0 18px 40px rgba(3,2,12,.35)}
+.mcard:hover::after{opacity:.24}
+.mcard .num{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--c);font-weight:700}
+.mcard h3{margin:6px 0;font-size:1.12rem;font-weight:700}
+.mcard p{margin:0 0 12px;font-size:.85rem;color:var(--mut);min-height:2.8em}
+.mmeta{display:flex;gap:8px;font-size:.72rem;color:var(--dim);font-family:'JetBrains Mono',monospace;margin-bottom:8px}
+.mbar{height:5px;border-radius:99px;background:var(--surf3);overflow:hidden}
+.mbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c),var(--violet2));transition:width .5s}
+.mdone{position:absolute;top:12px;left:12px;width:24px;height:24px;border-radius:8px;border:1px solid var(--line2);display:grid;place-items:center;font-size:.72rem;color:var(--dim);background:var(--surf2);z-index:2}
+.mdone.on{background:var(--ok);color:#04231a;border-color:transparent}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:34px;align-items:start;padding-top:20px}
+#toc{position:sticky;top:calc(var(--hh) + 16px);max-height:calc(100vh - var(--hh) - 34px);overflow:auto;padding:16px;border-radius:18px;border:1px solid var(--line);background:var(--surf);backdrop-filter:blur(10px)}
+#toc h4{margin:2px 0 12px;font-size:.76rem;letter-spacing:.12em;color:var(--dim)}
+.toc-link{display:flex;align-items:center;gap:9px;width:100%;text-align:right;padding:8px 10px;border-radius:10px;font-size:.86rem;color:var(--mut);transition:.16s}
+.toc-link:hover{background:var(--surf3);color:var(--ink)}
+.toc-link.on{background:linear-gradient(270deg,rgba(124,92,255,.26),transparent);color:var(--ink);box-shadow:inset -3px 0 0 var(--violet)}
+.toc-link i{width:8px;height:8px;border-radius:50%;background:var(--c);flex-shrink:0;box-shadow:0 0 8px var(--c)}
+.toc-link.done i{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.toc-link span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toc-link em{font-style:normal;font-size:.68rem;font-family:'JetBrains Mono',monospace;color:var(--dim)}
+.toc-tools{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);display:grid;gap:7px}
+.topic{margin-bottom:56px;scroll-margin-top:calc(var(--hh) + 16px)}
+.thead{position:relative;z-index:10;padding:26px 28px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(135deg,var(--surf),var(--surf2));overflow:visible;box-shadow:var(--shadow)}
+.thead::before{content:'';position:absolute;inset-block:0;inset-inline-start:0;width:5px;background:var(--c);border-start-start-radius:20px;border-end-start-radius:20px}
+.thead-bg{position:absolute;inset:0;border-radius:20px;overflow:hidden;pointer-events:none}
+.thead-bg::after{content:'';position:absolute;top:-60px;left:-40px;width:220px;height:220px;border-radius:50%;background:var(--c);opacity:.14;filter:blur(40px)}
+.thead-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:relative}
+.tnum{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.8rem;color:#fff;background:var(--c);padding:4px 10px;border-radius:9px}
+.thead h2{margin:0;font-size:clamp(1.38rem,2.6vw,1.9rem);font-weight:800;flex:1;min-width:200px}
+.thead p{margin:10px 0 0;color:var(--mut);font-size:.96rem;position:relative;max-width:82ch}
+.tactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;position:relative;z-index:12}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:99px;font-size:.76rem;font-weight:600;border:1px solid var(--line);background:var(--surf2);color:var(--mut)}
+.chip.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
+.blocks{display:grid;gap:18px;margin-top:20px;position:relative;z-index:1}
+.card{position:relative;padding:20px 24px;border-radius:18px;border:1px solid var(--line);border-inline-start:4px solid var(--accent);background:linear-gradient(145deg,var(--surf),color-mix(in srgb,var(--accent) 5%,var(--surf2)));box-shadow:0 6px 20px rgba(3,2,12,.16);transition:.2s}
+.card:hover{border-color:var(--line2);border-inline-start-color:var(--accent)}
+.card.flash{animation:flash 1.5s ease}
+@keyframes flash{0%,100%{box-shadow:0 6px 20px rgba(3,2,12,.16)}25%{box-shadow:0 0 0 3px var(--accent)}}
+.card.marked{background:linear-gradient(135deg,var(--surf),color-mix(in srgb,var(--amber) 12%,var(--surf)))}
+.k-def{--accent:var(--cyan)} .k-thm{--accent:var(--amber)} .k-frm{--accent:var(--lime)}
+.k-prop{--accent:var(--violet2)} .k-tip{--accent:var(--ok)} .k-warn{--accent:var(--bad)} .k-tbl{--accent:var(--blue)}
+.card-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.badge{font-size:.72rem;font-weight:700;letter-spacing:.05em;padding:3px 10px;border-radius:99px;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.card-tools{margin-inline-start:auto;display:flex;gap:4px}
+.icon-btn{width:28px;height:28px;border-radius:8px;color:var(--dim);font-size:.85rem;display:grid;place-items:center;border:1px solid transparent;transition:.15s}
+.icon-btn:hover{color:var(--ink);background:var(--surf3);border-color:var(--line)}
+.icon-btn.hide-btn:hover{color:var(--amber)}
+.marked .icon-btn.star{color:var(--amber)}
+.card-title{margin:0 0 10px;font-size:1.18rem;font-weight:700;line-height:1.4}
+.card-body{font-size:1rem;line-height:1.85}
+details.det{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--surf2);overflow:hidden}
+details.det>summary{cursor:pointer;list-style:none;padding:11px 16px;font-size:.9rem;font-weight:700;color:var(--mut);display:flex;align-items:center;gap:8px;transition:.15s}
+details.det>summary::-webkit-details-marker{display:none}
+details.det>summary::before{content:'◂';color:var(--accent);transition:transform .2s;display:inline-block}
+details.det[open]>summary::before{transform:rotate(-90deg)}
+details.det>summary:hover{color:var(--ink);background:var(--surf3)}
+.det-body{padding:16px 20px 18px;font-size:.96rem;line-height:1.95;border-top:1px dashed var(--line);animation:fadein .28s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(-4px)}}
+.det-p .det-body,.proof-inline{
+  background:color-mix(in srgb,var(--amber) 6%,transparent);
+  padding:20px 24px 22px;
+  line-height:2.12;
+  font-size:.98rem;
+  letter-spacing:.01em;
+}
+.det-p .det-body p,.proof-inline p{margin:.85em 0}
+.det-p .det-body .katex-display,.proof-inline .katex-display{margin:1.25em 0}
+.det-p .det-body::after,.proof-inline::after{content:'∎';display:block;text-align:left;color:var(--amber);font-size:1.2rem;margin-top:12px}
+.det-e .det-body{background:color-mix(in srgb,var(--cyan) 6%,transparent)}
+.proof-inline{border:1px dashed var(--line);border-radius:10px;margin-top:10px}
+.tblwrap{overflow-x:auto;margin-top:6px}
+table.ft{border-collapse:collapse;width:100%;font-size:.92rem;min-width:420px}
+table.ft th,table.ft td{border:1px solid var(--line);padding:9px 12px;text-align:right}
+table.ft th{background:var(--surf3);font-weight:700;font-size:.86rem}
+table.ft tr:nth-child(even) td{background:color-mix(in srgb,var(--surf2) 60%,transparent)}
+/* הסתרת תרגילים מדף הלימוד הראשי */
+body.hide-quiz .quiz,body.hide-quiz .to-quiz-btn{display:none !important}
+.quiz{margin-top:22px;padding:22px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(150deg,var(--surf2),var(--surf));box-shadow:var(--shadow)}
+.quiz-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.quiz-head h3{margin:0;font-size:1.18rem;font-weight:800;flex:1}
+.lvls{display:flex;gap:6px;flex-wrap:wrap}
+.lvl{padding:5px 11px;border-radius:99px;font-size:.76rem;font-weight:700;border:1px solid var(--line);color:var(--mut);background:var(--surf2)}
+.lvl.on{color:#fff;background:linear-gradient(135deg,var(--violet),var(--magenta));border-color:transparent}
+.q-item{padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--surf);margin-bottom:12px;transition:.2s}
+.q-item.is-solved{border-color:color-mix(in srgb,var(--ok) 45%,transparent);background:linear-gradient(145deg,var(--surf),color-mix(in srgb,var(--ok) 6%,var(--surf)))}
+.q-item.flash{animation:flash 1.5s ease}
+.q-top{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.q-n{font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--dim)}
+.tag-l{font-size:.68rem;font-weight:700;padding:2px 9px;border-radius:99px}
+.l1{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.l2{color:var(--warnc);background:color-mix(in srgb,var(--warnc) 14%,transparent)}
+.l3{color:var(--magenta);background:color-mix(in srgb,var(--magenta) 14%,transparent)}
+.q-solved-btn{margin-inline-start:auto;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;font-size:.72rem;font-weight:700;border:1px solid var(--line2);background:var(--surf2);color:var(--mut);transition:.15s}
+.q-solved-btn:hover{border-color:var(--ok);color:var(--ok)}
+.q-solved-btn.on{background:color-mix(in srgb,var(--ok) 18%,transparent);border-color:color-mix(in srgb,var(--ok) 55%,transparent);color:var(--ok)}
+.q-text{font-size:.98rem;line-height:1.75}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt{text-align:right;padding:10px 14px;border-radius:11px;border:1px solid var(--line);background:var(--surf2);font-size:.94rem;display:flex;gap:10px;align-items:center;transition:.15s}
+.opt:hover{border-color:var(--violet);transform:translateX(-3px)}
+.opt .ol{width:24px;height:24px;border-radius:7px;background:var(--surf3);display:grid;place-items:center;font-size:.76rem;font-weight:700;color:var(--mut);flex-shrink:0}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}
+.opt.good .ol{background:var(--ok);color:#04231a}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 13%,transparent)}
+.opt.bad .ol{background:var(--bad);color:#2b0707}
+.q-feed{margin-top:10px;font-size:.88rem;font-weight:700;padding:8px 12px;border-radius:10px}
+.q-feed.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.q-feed.no{color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.q-tools{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.q-tools .det{flex:1;min-width:190px}
+.q-item .det-h{--accent:var(--warnc)} .q-item .det-s{--accent:var(--ok)}
+.lab-panel{border-radius:22px;border:1px solid var(--line);background:var(--surf);box-shadow:var(--shadow);overflow:hidden;margin-bottom:24px}
+.lab-head{padding:18px 22px;border-bottom:1px solid var(--line);background:linear-gradient(120deg,var(--surf3),transparent);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.lab-head h3{margin:0;font-size:1.22rem;font-weight:800}
+.lab-head p{margin:2px 0 0;color:var(--mut);font-size:.88rem;flex-basis:100%}
+.lab-body{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr)}
+.lab-canvas{position:relative;padding:16px;border-inline-end:1px solid var(--line)}
+.lab-canvas canvas{display:block;width:100%;height:clamp(270px,32vw,380px);border-radius:14px;background:color-mix(in srgb,var(--bg) 55%,var(--surf2));border:1px solid var(--line)}
+.readouts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ro{padding:6px 11px;border-radius:10px;border:1px solid var(--line);background:var(--surf2);font-size:.78rem;color:var(--mut);display:flex;gap:7px;align-items:center}
+.ro b{font-family:'JetBrains Mono',monospace;color:var(--ink);font-size:.86rem;direction:ltr}
+.lab-ctl{padding:16px 18px;display:grid;gap:12px;align-content:start;background:color-mix(in srgb,var(--surf2) 55%,transparent)}
+.ctl-title{font-size:.72rem;letter-spacing:.12em;color:var(--dim);font-weight:700}
+.ctl{display:grid;gap:5px}
+.ctl-l{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--mut);font-weight:600;gap:8px}
+.ctl-l b{font-family:'JetBrains Mono',monospace;color:var(--cyan);font-size:.82rem;direction:ltr}
+.ctl select{width:100%;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--surf3);padding:0 10px;font-size:.86rem;outline:none}
+.ctl select:focus{border-color:var(--violet)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;outline:none}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:linear-gradient(90deg,var(--violet),var(--magenta));opacity:.85}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;margin-top:-5.5px;border-radius:50%;background:var(--ink);border:3px solid var(--violet);box-shadow:0 2px 8px rgba(0,0,0,.4);cursor:pointer;transition:.15s}
+input[type=range]::-webkit-slider-thumb:hover{border-color:var(--cyan);transform:scale(1.14)}
+input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:linear-gradient(90deg,var(--violet),var(--magenta))}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:var(--ink);border:3px solid var(--violet);cursor:pointer}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.82rem;color:var(--mut);font-weight:600;cursor:pointer;width:100%}
+.sw i{width:40px;height:22px;border-radius:99px;background:var(--surf3);border:1px solid var(--line);position:relative;transition:.2s;flex-shrink:0}
+.sw i::after{content:'';position:absolute;top:2px;right:2px;width:16px;height:16px;border-radius:50%;background:var(--dim);transition:.2s}
+.sw.on i{background:linear-gradient(90deg,var(--violet),var(--magenta));border-color:transparent}
+.sw.on i::after{right:20px;background:#fff}
+.lab-actions{display:flex;gap:7px;flex-wrap:wrap;padding-top:8px;border-top:1px dashed var(--line)}
+
+/* === לשוניות תרגול, מועדפים, מוסתרים === */
+.page-view{padding:calc(var(--hh) + 30px) 0 48px}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--surf);margin-bottom:20px;box-shadow:var(--shadow)}
+.toolbar select{height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surf2);padding:0 12px;font-size:.85rem;outline:none}
+.toolbar select:focus{border-color:var(--violet)}
+.practice-card{--accent:var(--violet)}
+
+/* === דף סיכום: אותו צבע ועיצוב כמו שאר האתר על המסך === */
+#summary{
+  padding:calc(var(--hh) + 30px) 0 48px;
+}
+.sum-bar{position:sticky;top:var(--hh);z-index:40;display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:color-mix(in srgb,var(--surf) 92%,transparent);backdrop-filter:blur(12px);margin-bottom:22px;box-shadow:var(--shadow)}
+.sum-bar .sw{width:auto;gap:8px}
+.sum-group{margin-bottom:32px}
+.sum-group h3{display:flex;align-items:center;gap:10px;font-size:1.22rem;font-weight:800;margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line2);flex-wrap:wrap}
+.sum-group h3 i{width:10px;height:10px;border-radius:3px;background:var(--c);box-shadow:0 0 10px var(--c)}
+.sum-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.empty{padding:40px;text-align:center;color:var(--dim);border:1px dashed var(--line2);border-radius:14px;background:var(--surf2)}
+
+.resbar{position:fixed;top:var(--hh);left:0;right:0;z-index:45;background:linear-gradient(90deg,var(--violet),var(--magenta));color:#fff;font-size:.82rem;font-weight:700;padding:6px 20px;display:flex;gap:12px;align-items:center;justify-content:center}
+.resbar button{color:#fff;text-decoration:underline;font-size:.8rem}
+#toasts{position:fixed;bottom:18px;left:18px;z-index:90;display:grid;gap:9px;max-width:min(380px,90vw)}
+.toast{display:flex;gap:12px;align-items:center;padding:12px 15px;border-radius:14px;border:1px solid var(--line2);background:color-mix(in srgb,var(--bg2) 96%,transparent);box-shadow:var(--shadow);font-size:.87rem;animation:tin .3s cubic-bezier(.2,.8,.3,1)}
+.toast .ti{font-size:1.05rem}
+.toast button{margin-inline-start:auto;color:var(--cyan);font-weight:700;font-size:.82rem;white-space:nowrap}
+@keyframes tin{from{opacity:0;transform:translateX(-24px)}}
+.boot-error{position:fixed;bottom:16px;right:16px;z-index:99;background:var(--bad);color:#fff;padding:12px 16px;border-radius:12px;font-size:.85rem;max-width:90vw}
+footer{margin-top:60px;padding:34px 0 46px;border-top:1px solid var(--line);background:linear-gradient(180deg,transparent,var(--surf2))}
+.foot-in{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.foot-in p{margin:0;color:var(--dim);font-size:.83rem;max-width:62ch}
+@media(max-width:1280px){.search input{width:140px}.search input:focus{width:175px}.nav-link{padding:7px 8px;font-size:.81rem}}
+@media(max-width:1080px){
+  .hero-in{grid-template-columns:1fr}
+  .layout{grid-template-columns:1fr;gap:14px}
+  #toc{position:sticky;top:var(--hh);max-height:none;display:flex;gap:8px;overflow-x:auto;padding:9px;z-index:35}
+  #toc h4,.toc-tools{display:none}
+  .toc-list{display:flex;gap:7px}
+  .toc-link{white-space:nowrap;border:1px solid var(--line);background:var(--surf2)}
+  .toc-link em{display:none}
+  .lab-body{grid-template-columns:1fr}
+  .lab-canvas{border-inline-end:none;border-bottom:1px solid var(--line)}
+}
+@media(max-width:960px){
+  .burger{display:grid;place-items:center}
+  .nav{position:fixed;top:var(--hh);right:0;left:0;flex-direction:column;align-items:stretch;gap:4px;padding:12px;background:color-mix(in srgb,var(--bg2) 97%,transparent);border-bottom:1px solid var(--line2);box-shadow:var(--shadow);transform:translateY(-150%);transition:transform .3s cubic-bezier(.2,.8,.3,1);margin:0}
+  body.menu-open .nav{transform:none}
+  .nav-link{padding:12px;font-size:.95rem}
+  .search input{width:120px}.search input:focus{width:155px}
+  .fs{display:none}.brand-txt small{display:none}
+}
+@media(max-width:560px){
+  .wrap{padding:0 14px}
+  .search input{width:96px}.search input:focus{width:130px}
+  .ring{display:none}
+  .hero{padding-top:calc(var(--hh) + 28px)}
+  .stat{min-width:80px;padding:8px 11px}
+  .thead,.quiz,.card{padding:16px}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}html{scroll-behavior:auto}}
+
+/* === הדפסה ל-PDF: לבן, קר, חד וטכני === */
+@media print{
+  .hdr,#toc,.bg,.aurora,.grain,.glyphs,.hero-art,.tactions,.card-tools,.quiz-head .lvls,.q-tools,.q-solved-btn,.lab-ctl,.lab-actions,.sum-bar,.toolbar,.resbar,#toasts,footer,.hero-cta,.no-print{display:none !important}
+  body{background:#fff !important;color:#0f172a !important}
+  #summary,#favoritesView,#hiddenView,#practiceView,#learn{
+    --bg:#ffffff; --bg2:#ffffff; --surf:#ffffff; --surf2:#f8fafc; --surf3:#f1f5f9;
+    --line:#cbd5e1; --line2:#94a3b8;
+    --ink:#0f172a; --mut:#334155; --dim:#64748b;
+    --violet:#1e3a8a; --cyan:#0f766e; --amber:#92400e; --lime:#3f6212; --bad:#991b1b; --blue:#1e40af; --violet2:#334155; --ok:#065f46;
+    --shadow:none;
+    background:#fff !important;
+    color:#0f172a !important;
+    padding:0 !important;
+    margin:0 !important;
+  }
+  .kicker{color:#1e3a8a !important;background:#f1f5f9 !important;border:1px solid #cbd5e1 !important}
+  .sec-head h2,.sum-group h3{color:#0f172a !important;border-bottom-color:#0f172a !important}
+  .sum-group h3 i{background:#0f172a !important;box-shadow:none !important;border-radius:2px !important}
+  .card,.q-item,.thead,.quiz,.lab-panel{
+    break-inside:avoid;
+    box-shadow:none !important;
+    border:1px solid #cbd5e1 !important;
+    background:#fff !important;
+    color:#0f172a !important;
+    border-radius:6px !important;
+  }
+  .card{border-inline-start:4px solid var(--accent) !important}
+  .card.marked{background:#fff !important}
+  .badge{background:#f1f5f9 !important;border:1px solid #cbd5e1 !important;color:var(--accent) !important;border-radius:4px !important}
+  .proof-inline,.det-p .det-body{background:#f8fafc !important;border:1px solid #cbd5e1 !important;color:#1e293b !important;border-radius:6px !important}
+  .proof-inline::after,.det-p .det-body::after{color:#475569 !important}
+  .katex{color:#0f172a !important}
+  .katex-display{background:#f8fafc !important;border:1px solid #e2e8f0 !important;overflow:visible !important;white-space:normal !important;border-radius:6px !important}
+  .katex-display > .katex{white-space:normal !important;max-width:100% !important}
+  details.det>.det-body{display:block !important}
+  .topic{break-after:page}
+  body.print-one .topic:not(.print-target),body.print-one #hero,body.print-one #map,body.print-one #lab,body.print-one #appendix,body.print-one .sec-head{display:none !important}
+  body.print-sum #learn,body.print-sum #practiceView,body.print-sum #favoritesView,body.print-sum #hiddenView{display:none !important}
+  body.print-sum #summary{display:block !important}
+  .layout{display:block}
+}
+</style>
+</head>
+<body data-theme="dark">
+<div class="bg"></div><div class="aurora"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div><div class="grain"></div>
+
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="#hero" data-act="go" data-target="hero">
+      <span class="brand-mark">∫</span>
+      <span class="brand-txt"><b>חדו״א 1</b><small>מרכז הלמידה · סמסטר א׳</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <button class="nav-link" data-act="go" data-target="map">מפת הקורס</button>
+      <button class="nav-link" data-act="go" data-target="topics">הנושאים</button>
+      <button class="nav-link" data-act="go" data-target="lab">מעבדה</button>
+      <button class="nav-link" data-act="view" data-view="practice">✎ תרגול</button>
+      <button class="nav-link" data-act="view" data-view="favorites">★ מועדפים <span class="nav-badge" id="favBadge">0</span></button>
+      <button class="nav-link" data-act="view" data-view="hidden">👁 מוסתרים <span class="nav-badge" id="hiddenBadge">0</span></button>
+      <button class="nav-link sum" data-act="view" data-view="summary">דף סיכום</button>
+    </nav>
+    <div class="hdr-tools">
+      <div class="search">
+        <span class="si">⌕</span>
+        <input id="q" type="search" placeholder="חיפוש… ( / )" aria-label="חיפוש בתכנים">
+        <button id="qclear" title="נקה חיפוש" aria-label="נקה חיפוש">✕</button>
+      </div>
+      <div class="fs"><button data-act="font" data-d="-1" title="הקטנת טקסט">A−</button><button data-act="font" data-d="1" title="הגדלת טקסט">A+</button></div>
+      <button class="ib" id="themeBtn" data-act="theme" title="מצב יום / לילה">🌙</button>
+      <div class="ring" title="התקדמות בקורס">
+        <svg width="38" height="38" viewBox="0 0 38 38"><circle cx="19" cy="19" r="15.5" fill="none" stroke="var(--line)" stroke-width="3"></circle><circle id="ringArc" cx="19" cy="19" r="15.5" fill="none" stroke="url(#rg)" stroke-width="3" stroke-linecap="round" stroke-dasharray="97.4" stroke-dashoffset="97.4"></circle><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset="0.5" stop-color="#7C5CFF"/><stop offset="1" stop-color="#FF4D9D"/></linearGradient></defs></svg>
+        <span id="ringTxt">0%</span>
+      </div>
+      <button class="burger" data-act="burger" aria-label="תפריט">☰</button>
+    </div>
+  </div>
+  <div class="scrollbar"><i id="scrollFill"></i></div>
+</header>
+
+<div id="learn">
+  <section id="hero" class="hero">
+    <div class="glyphs" id="glyphs"></div>
+    <div class="wrap hero-in">
+      <div>
+        <span class="kicker reveal">∫ · Σ · lim · ε–δ · סמסטר א׳</span>
+        <h1 class="reveal">חשבון דיפרנציאלי<br>ואינטגרלי <em>1</em></h1>
+        <p class="lead reveal">כל הסילבוס במקום אחד: הגדרות מדויקות, משפטים עם הוכחות מלאות, נוסחאות, דוגמאות פתורות ותרגילים מדורגים — מהתרגיל הראשון ועד רמת מבחן. הכול קריא בעברית, ניתן לפתיחה והסתרה, וניתן להדפסה ישירה ל‑PDF.</p>
+        <div class="hero-cta reveal">
+          <button class="btn primary" data-act="go" data-target="map">התחילו ללמוד ←</button>
+          <button class="btn gold" data-act="view" data-view="summary">דף הסיכום המלא</button>
+          <button class="btn" data-act="view" data-view="practice">✎ לשונית תרגול</button>
+          <button class="btn ghost" data-act="print-all">🖨 הדפס ל‑PDF</button>
+        </div>
+        <div class="stats reveal" id="stats"></div>
+        <noscript><p class="lead">האתר דורש JavaScript כדי להציג את יחידות הלימוד והתרגילים.</p></noscript>
+      </div>
+      <div class="hero-art reveal">
+        <span class="tag">נגזרת = שיפוע המשיק · אינטגרל = השטח מתחת לגרף</span>
+        <canvas id="heroCv"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <section id="map" class="wrap" style="padding-top:26px">
+    <div class="sec-head">
+      <div style="flex:1;min-width:260px">
+        <span class="kicker">מפת הקורס</span>
+        <h2>עשרת נושאי הסילבוס</h2>
+        <p>לחיצה על נושא פותחת את היחידה המלאה שלו. סמנו ✓ כשסיימתם — ההתקדמות נשמרת בדפדפן.</p>
+      </div>
+      <button class="btn sm" id="toggleQuizMap" data-act="toggle-quiz">הסתר תרגילים מהדף הראשי</button>
+      <button class="btn sm" data-act="expand-all">פתח את כל ההרחבות</button>
+      <button class="btn sm" data-act="collapse-all">כווץ הכול</button>
+    </div>
+    <div class="map-grid" id="mapGrid"></div>
+  </section>
+
+  <section id="topics" class="wrap layout">
+    <aside id="toc"><h4>ניווט מהיר</h4><div class="toc-list" id="tocList"></div>
+      <div class="toc-tools">
+        <button class="btn sm" id="toggleQuizToc" data-act="toggle-quiz">👁 הסתר תרגילים</button>
+        <button class="btn sm" data-act="view" data-view="practice">✎ ללשונית תרגול</button>
+        <button class="btn sm" data-act="view" data-view="favorites">★ מועדפים</button>
+        <button class="btn sm" data-act="view" data-view="hidden">👁 בלוקים מוסתרים</button>
+        <button class="btn sm" data-act="view" data-view="summary">דף סיכום</button>
+        <button class="btn sm" data-act="print-all">🖨 הדפס ל‑PDF</button>
+        <button class="btn sm" data-act="reset">↺ איפוס התקדמות</button>
+      </div>
+    </aside>
+    <div id="topicList"></div>
+  </section>
+
+  <section id="lab" class="wrap" style="padding-top:30px">
+    <div class="sec-head">
+      <div style="flex:1;min-width:260px">
+        <span class="kicker">מעבדה ויזואלית</span>
+        <h2>לראות את המשפטים עובדים</h2>
+        <p>שלוש סימולציות חיות עם בקרות מלאות: קירוב טיילור והשארית, סכומי רימן והתכנסות לאינטגרל, ו‑ε–N של גבול סדרה. כל שינוי מוחל מיד על הגרף.</p>
+      </div>
+    </div>
+    <div id="labList"></div>
+  </section>
+
+  <section id="appendix" class="wrap" style="padding-top:20px"></section>
+</div>
+
+<!-- לשונית תרגול נפרדת -->
+<div id="practiceView" class="wrap page-view" hidden>
+  <div class="sec-head">
+    <div style="flex:1;min-width:260px">
+      <span class="kicker">✎ מרכז התרגול</span>
+      <h2>תרגול מדורג ותרגיל רנדומלי</h2>
+      <p>כל התרגילים מכל הנושאים במקום אחד. סמנו כל תרגיל כ<strong>פתור</strong> — הכפתור הרנדומלי יבחר עבורכם תרגיל שטרם פתרתם.</p>
+    </div>
+    <button class="btn sm" data-act="view" data-view="learn">→ חזרה ללימוד</button>
+  </div>
+  <div class="toolbar">
+    <select id="pracTopic" aria-label="סינון לפי נושא"></select>
+    <select id="pracLvl" aria-label="סינון לפי רמה">
+      <option value="0">כל הרמות</option>
+      <option value="1">בסיסי</option>
+      <option value="2">בינוני</option>
+      <option value="3">רמת מבחן</option>
+    </select>
+    <select id="pracStatus" aria-label="סינון לפי סטטוס">
+      <option value="all">הכול (פתורים ולא פתורים)</option>
+      <option value="unsolved">לא פתורים בלבד</option>
+      <option value="solved">פתורים בלבד</option>
+    </select>
+    <button class="btn sm primary" data-act="rand-q">🎲 תרגיל רנדומלי (לא פתור)</button>
+    <span class="chip ok" id="pracCount" style="margin-inline-start:auto">0 תרגילים</span>
+  </div>
+  <div id="pracList"></div>
+</div>
+
+<!-- לשונית מועדפים -->
+<div id="favoritesView" class="wrap page-view" hidden>
+  <div class="sec-head">
+    <div style="flex:1;min-width:260px">
+      <span class="kicker">★ מועדפים</span>
+      <h2>ההגדרות, המשפטים והנוסחאות שסימנתם</h2>
+      <p>כאן מופיעים כל הכרטיסים שסימנתם בכוכבית (★). תוכלו לחזור אליהם במהירות, להסיר סימון או להדפיס את כולם ל‑PDF.</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn sm primary" data-act="print-all">🖨 הדפס ל‑PDF</button>
+      <button class="btn sm" data-act="view" data-view="learn">→ חזרה ללימוד</button>
+    </div>
+  </div>
+  <div id="favList"></div>
+</div>
+
+<!-- לשונית בלוקים מוסתרים -->
+<div id="hiddenView" class="wrap page-view" hidden>
+  <div class="sec-head">
+    <div style="flex:1;min-width:260px">
+      <span class="kicker">👁 ניהול תצוגה</span>
+      <h2>בלוקים מוסתרים</h2>
+      <p>כאן מופיעים כל כרטיסי הלימוד שהסתרתם מדף הלימוד הראשי. ניתן לצפות בהם כאן, להחזיר כל בלוק בנפרד, או לשחזר את כולם בבת אחת.</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn sm primary" data-act="unhide-all">↺ החזר את כל הבלוקים</button>
+      <button class="btn sm" data-act="view" data-view="learn">→ חזרה ללימוד</button>
+    </div>
+  </div>
+  <div id="hiddenList"></div>
+</div>
+
+<!-- דף סיכום: בצבעי האתר על המסך, לבן וטכני בהדפסה ל-PDF -->
+<div id="summary" class="wrap" hidden>
+  <div class="sec-head">
+    <div style="flex:1;min-width:260px">
+      <span class="kicker">דף סיכום · כל המשפטים וההוכחות</span>
+      <h2>דף הסיכום המלא של חדו״א 1</h2>
+      <p>כל ההגדרות, המשפטים והנוסחאות מכל הנושאים במקום אחד. על המסך הוא תואם לעיצוב האתר, ובהדפסה ל‑PDF הוא הופך אוטומטית לדף לבן, קר וטכני.</p>
+    </div>
+  </div>
+  <div class="sum-bar">
+    <button class="btn sm" data-act="view" data-view="learn">→ חזרה ללימוד</button>
+    <div class="lvls" id="sumFilters">
+      <button class="lvl on" data-act="sfilter" data-f="all">הכול</button>
+      <button class="lvl" data-act="sfilter" data-f="thm">משפטים</button>
+      <button class="lvl" data-act="sfilter" data-f="def">הגדרות</button>
+      <button class="lvl" data-act="sfilter" data-f="frm">נוסחאות</button>
+      <button class="lvl" data-act="sfilter" data-f="mark">★ מועדפים</button>
+    </div>
+    <button class="sw on" id="sumProofs" data-act="sproofs"><span>הצג הוכחות</span><i></i></button>
+    <button class="btn sm" id="sumUnhideBtn" data-act="sum-unhide-all" title="החזר את כל הבלוקים שהוסתרו בדף הסיכום">↺ הצג הכול</button>
+    <span class="chip" id="sumCount">0 פריטים</span>
+    <div style="margin-inline-start:auto;display:flex;gap:7px;flex-wrap:wrap">
+      <button class="btn sm primary" data-act="print-sum">🖨 הדפס ל‑PDF</button>
+    </div>
+  </div>
+  <div id="sumBody"></div>
+</div>
+
+<footer>
+  <div class="wrap foot-in">
+    <p><b>חדו״א 1 · מרכז הלמידה.</b> נבנה לפי סילבוס הסמסטר: ממשיים ושלמות, סדרות, טורים, גבולות ורציפות, נגזרת ומשפטי הערך הממוצע, חקירת פונקציות, טיילור, אינטגרל לא מסוים, אינטגרל רימן ואינטגרלים לא אמיתיים.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn sm" data-act="print-all">🖨 הדפס ל‑PDF</button>
+      <button class="btn sm" data-act="view" data-view="summary">דף סיכום</button>
+      <button class="btn sm" data-act="go" data-target="hero">↑ לראש הדף</button>
+    </div>
+  </div>
+</footer>
+
+<div id="toasts"></div>
+
+<script type="text/plain" id="course-data">
+T|real|01|#22D3EE|המספרים הממשיים, חסמים ושלמות|שדה סדור, סופרמום ואינפימום, תכונת ארכימדס, צפיפות, ערך מוחלט ואינדוקציה.
+K|def|שדה המספרים הממשיים
+B|\(\R\) הוא <b>שדה סדור שלם</b>: פעולות \(+,\cdot\) המקיימות את אקסיומות השדה, יחס סדר \(\le\) תואם לפעולות, וכל קבוצה לא ריקה וחסומה מלעיל יש לה חסם עליון.
+D|<b>אקסיומות השדה:</b> חילוף וקיבוץ, נייטרלים \(0,1\), נגדי \(-a\), הופכי \(a^{-1}\) לכל \(a\ne0\), וחלוקה \(a(b+c)=ab+ac\).<br><b>אקסיומות הסדר:</b> טריכוטומיה, טרנזיטיביות, \(a<b\Ra a+c<b+c\), ו-\(a<b,\ c>0\Ra ac<bc\).<br><b>אקסיומת השלמות:</b> היא שמבדילה את \(\R\) מ-\(\Q\) — ב-\(\Q\) לקבוצה \(\{x:x^2<2\}\) אין חסם עליון.
+E|ב-\(\Q\) הקבוצה \(A=\{x\in\Q:x>0,\ x^2<2\}\) חסומה מלעיל (ע״י \(2\)) אך אין לה סופרמום רציונלי. ב-\(\R\) מתקיים \(\sup A=\sqrt2\).
+K|def|חסם מלעיל, סופרמום, חסם מלרע ואינפימום
+B|\(M\) הוא <b>חסם מלעיל</b> של \(A\ne\emptyset\) אם \(x\le M\) לכל \(x\in A\). \(s=\sup A\) הוא החסם מלעיל <b>הקטן ביותר</b>: (i) \(s\) חסם מלעיל; (ii) לכל \(\eps>0\) קיים \(x\in A\) עם \(x>s-\eps\).
+D|תכונה (ii) היא תכונת הקירוב והיא משמשת בכל הוכחה. \(\inf A\) מוגדר סימטרית: חסם מלרע, ולכל \(\eps>0\) קיים \(x\in A\) עם \(x<\inf A+\eps\). אם \(A\) לא חסומה מלעיל כותבים \(\sup A=+\infty\). אם \(\max A\) קיים אז \(\max A=\sup A\), אך הסופרמום קיים גם כשאין מקסימום.
+K|thm|יחידות הסופרמום
+B|לכל קבוצה לא ריקה וחסומה מלעיל יש <b>בדיוק</b> סופרמום אחד.
+P|יהיו \(s_1<s_2\) שני חסמים עליונים. ניקח \(\eps=s_2-s_1>0\). לפי תכונת הקירוב של \(s_2\) קיים \(x\in A\) עם \(x>s_2-\eps=s_1\), בסתירה לכך ש-\(s_1\) חסם מלעיל. לכן \(s_1=s_2\); יחד עם אקסיומת השלמות מתקבלים קיום ויחידות.
+K|thm|תכונת ארכימדס
+B|לכל \(x\in\R\) קיים \(n\in\N\) עם \(n>x\). מסקנה: לכל \(\eps>0\) קיים \(n\in\N\) עם \(\frac1n<\eps\).
+P|נניח בשלילה ש-\(\N\) חסומה מלעיל, ויהי \(s=\sup\N\). לפי תכונת הקירוב עם \(\eps=1\) קיים \(n\in\N\) עם \(n>s-1\), ואז \(n+1\in\N\) ומקיים \(n+1>s\) — סתירה. המסקנה: עבור \(\eps>0\) נבחר \(n>1/\eps\).
+E|התכונה שקולה לאמירה \(\limn\frac1n=0\), והיא הבסיס לכל בחירת \(N\) בהוכחות גבול.
+K|thm|צפיפות הרציונליים והאי-רציונליים
+B|בכל קטע פתוח \((a,b)\) עם \(a<b\) קיים מספר רציונלי וגם מספר אי-רציונלי.
+P|לפי ארכימדס נבחר \(n\in\N\) עם \(\frac1n<b-a\). נסמן \(m=\lfloor na\rfloor+1\), ואז \(na<m\le na+1\), כלומר \(a<\frac mn\le a+\frac1n<b\). לאי-רציונלי: ניקח רציונלי \(q\) בקטע \(\left(a-\frac{\sqrt2}{n},\,b-\frac{\sqrt2}{n}\right)\), ואז \(q+\frac{\sqrt2}{n}\in(a,b)\) אי-רציונלי.
+K|frm|ערך מוחלט ואי-שוויון המשולש
+B|\[|x+y|\le|x|+|y|,\qquad \bigl||x|-|y|\bigr|\le|x-y|,\qquad |x|\le a\iff -a\le x\le a\ \ (a\ge0)\]
+D|\(|x-y|\) הוא המרחק בין \(x\) ל-\(y\), וסביבת \(\eps\) של \(a\) היא \(\{x:|x-a|<\eps\}=(a-\eps,a+\eps)\).
+P|מ-\(-|x|\le x\le|x|\) ו-\(-|y|\le y\le|y|\) חיבור נותן \(-(|x|+|y|)\le x+y\le|x|+|y|\), כלומר \(|x+y|\le|x|+|y|\). להפוך: \(|x|=|(x-y)+y|\le|x-y|+|y|\Rightarrow |x|-|y|\le|x-y|\); בהחלפת תפקידים \(|y|-|x|\le|x-y|\), ומכאן \(\bigl||x|-|y|\bigr|\le|x-y|\).
+K|thm|אינדוקציה ואי-שוויון ברנולי
+B|לכל \(x\ge-1\) ולכל \(n\in\N\): \((1+x)^n\ge1+nx\).
+P|בסיס \(n=1\): שוויון. מעבר: נניח \((1+x)^n\ge1+nx\). כיוון ש-\(1+x\ge0\) מותר להכפיל: \((1+x)^{n+1}\ge(1+nx)(1+x)=1+(n+1)x+nx^2\ge1+(n+1)x\), כי \(nx^2\ge0\).
+E|עבור \(x=0.1,\ n=5\): \(1.1^5=1.61051\ge1.5\). האי-שוויון משמש להוכחת \(q^n\to\infty\) עבור \(q>1\).
+K|tip|תבנית עבודה: איך מוכיחים סופרמום
+B|שני צעדים: <b>(1)</b> \(s\) חסם מלעיל; <b>(2)</b> לכל \(\eps>0\) להציג איבר \(x\in A\) עם \(x>s-\eps\).
+D|בשלב (2) בונים איבר מפורש התלוי ב-\(\eps\) (בעזרת ארכימדס), או מניחים בשלילה שכל האיברים \(\le s-\eps\) ומראים שאז \(s-\eps\) חסם קטן יותר.
+K|warn|סופרמום אינו בהכרח מקסימום
+B|ל-\(A=\{1-\frac1n:n\in\N\}\) מתקיים \(\sup A=1\) אבל \(1\notin A\) ואין מקסימום; \(\inf A=0\) והוא כן מתקבל.
+Q|mc|1|מהו \(\sup\left\{1-\frac1n:\ n\in\N\right\}\)?
+O|\(0\)
+O|\(1\)
+O|לא קיים
+O|\(\infty\)
+A|1
+H|הקבוצה חסומה ע״י 1, ולכל \(\eps>0\) יש \(n\) עם \(\frac1n<\eps\).
+S|כל איבר \(\le1\), לכן 1 חסם מלעיל. לכל \(\eps>0\) קיים \(n>1/\eps\) ואז \(1-\frac1n>1-\eps\). לכן \(\sup=1\), ואין מקסימום כי \(1\notin A\).
+Q|mc|1|מהו \(\inf\left\{\frac1n:\ n\in\N\right\}\)?
+O|\(1\)
+O|\(0\)
+O|\(-\infty\)
+O|\(\frac1{100}\)
+A|1
+H|כל האיברים חיוביים וקטנים כרצוננו.
+S|\(0\) חסם מלרע, ולכל \(\eps>0\) קיים \(n\) עם \(\frac1n<0+\eps\). לכן \(\inf=0\), ואינו מינימום.
+Q|open|2|הוכיחו כי \(\sup\left\{\frac{n}{n+1}:n\in\N\right\}=1\).
+H|\(\frac{n}{n+1}=1-\frac1{n+1}\); השתמשו בארכימדס.
+S|לכל \(n\): \(\frac{n}{n+1}<1\), לכן 1 חסם מלעיל. יהי \(\eps>0\); נבחר \(n>\frac1\eps-1\), ואז \(\frac1{n+1}<\eps\) ולכן \(\frac{n}{n+1}>1-\eps\). שתי התכונות מתקיימות ולכן הסופרמום הוא 1.
+Q|mc|1|הפתרון של \(|x-2|<3\) הוא:
+O|\(x<5\)
+O|\(-1<x<5\)
+O|\(x>5\)
+O|\(x<-1\) או \(x>5\)
+A|1
+H|\(|u|<a\iff -a<u<a\).
+S|\(|x-2|<3\iff-3<x-2<3\iff-1<x<5\).
+Q|open|3|הוכיחו באינדוקציה את אי-שוויון ברנולי, והסיקו כי \(q^n\to\infty\) עבור \(q>1\).
+H|כתבו \(q=1+x\) עם \(x>0\).
+S|בסיס \(n=1\) שוויון; הכפלה ב-\((1+x)\ge0\) נותנת \((1+x)^{n+1}\ge(1+nx)(1+x)=1+(n+1)x+nx^2\ge1+(n+1)x\). עבור \(q>1\) נכתוב \(q=1+x,\ x>0\), ואז \(q^n\ge1+nx\to\infty\).
+Q|mc|2|איזו טענה נכונה?
+O|לכל קבוצה חסומה יש מקסימום
+O|לכל קבוצה לא ריקה וחסומה מלעיל ב-\(\R\) יש סופרמום
+O|לכל קבוצה חסומה ב-\(\Q\) יש סופרמום ב-\(\Q\)
+O|סופרמום תמיד שייך לקבוצה
+A|1
+H|זו אקסיומת השלמות.
+S|אקסיומת השלמות מבטיחה סופרמום ב-\(\R\). ב-\(\Q\) היא נכשלת (\(\{x:x^2<2\}\)), ומקסימום לא חייב להיות קיים.
+Q|open|3|הוכיחו את אי-שוויון המשולש ההפוך \(\bigl||x|-|y|\bigr|\le|x-y|\).
+H|כתבו \(x=(x-y)+y\).
+S|\(|x|\le|x-y|+|y|\Rightarrow|x|-|y|\le|x-y|\). בהחלפת \(x\leftrightarrow y\): \(|y|-|x|\le|x-y|\). שניהם יחד נותנים את הטענה.
+Q|mc|2|מה שקול לתכונת ארכימדס?
+O|\(\limn\frac1n=0\)
+O|\(\limn n=0\)
+O|צפיפות \(\Q\)
+O|שלמות \(\R\)
+A|0
+H|תרגמו: לכל \(\eps>0\) קיים \(n\) עם \(n>1/\eps\).
+S|ארכימדס שקול לכך שלכל \(\eps>0\) קיים \(n\) עם \(\frac1n<\eps\), כלומר \(\limn\frac1n=0\). צפיפות \(\Q\) נובעת ממנה אך אינה שקולה לה.
+
+T|seq|02|#7C5CFF|סדרות וגבולות|הגדרת ε–N, אריתמטיקה של גבולות, סנדוויץ׳, מונוטוניות, בולצאנו–ויירשטראס, קושי ו-limsup/liminf.
+K|def|גבול של סדרה — הגדרת ε–N
+B|\(\limn a_n=L\) אם לכל \(\eps>0\) קיים \(N\in\N\) כך שלכל \(n>N\) מתקיים \(|a_n-L|<\eps\).
+D|המשמעות: בכל סביבת \(\eps\) של \(L\) נמצאים כל האיברים פרט למספר סופי. הסדר קריטי: קודם \(\eps\), ורק אז \(N\) התלוי בו. גבול אינסופי: \(a_n\to\infty\) אם לכל \(M\) קיים \(N\) כך שלכל \(n>N\): \(a_n>M\).
+E|\(\limn\frac1n=0\): יהי \(\eps>0\), נבחר \(N>\frac1\eps\). לכל \(n>N\): \(\left|\frac1n-0\right|=\frac1n<\frac1N<\eps\).
+K|thm|יחידות הגבול וחסימות
+B|לסדרה מתכנסת יש גבול יחיד, והיא חסומה.
+P|<b>יחידות:</b> נניח \(a_n\to L_1\ne L_2\) וניקח \(\eps=\frac{|L_1-L_2|}2\). החל מ-\(N=\max(N_1,N_2)\): \(|L_1-L_2|\le|L_1-a_n|+|a_n-L_2|<2\eps=|L_1-L_2|\) — סתירה.<br><b>חסימות:</b> עבור \(\eps=1\) קיים \(N\) כך שלכל \(n>N\): \(|a_n|\le|L|+1\); אז \(\max\{|a_1|,\dots,|a_N|,|L|+1\}\) חסם.
+K|thm|אריתמטיקה של גבולות
+B|אם \(a_n\to a,\ b_n\to b\) אז \(a_n\pm b_n\to a\pm b\), \(a_nb_n\to ab\), ואם \(b\ne0\) אז \(\frac{a_n}{b_n}\to\frac ab\).
+D|בנוסף \(|a_n|\to|a|\), ואי-שוויון \(a_n\le b_n\) נשמר בגבול. אי-שוויון חזק אינו נשמר: \(\frac1n>0\) אך הגבול 0.
+P|<b>סכום:</b> נבחר \(N\) כך שלכל \(n>N\): \(|a_n-a|<\frac\eps2\) ו-\(|b_n-b|<\frac\eps2\); אז \(|(a_n+b_n)-(a+b)|<\eps\).<br><b>מכפלה:</b> \(a_nb_n-ab=(a_n-a)b_n+a(b_n-b)\); הסדרה \(b_n\) חסומה ע״י \(M\), ולכן הביטוי \(\le M|a_n-a|+|a||b_n-b|\), ובוחרים \(N\) שייתן לכל חלק פחות מ-\(\frac\eps2\).
+K|thm|כלל הסנדוויץ׳
+B|אם \(a_n\le c_n\le b_n\) החל ממקום מסוים ו-\(a_n\to L,\ b_n\to L\), אז \(c_n\to L\).
+P|יהי \(\eps>0\). קיים \(N\) כך שלכל \(n>N\): \(L-\eps<a_n\le c_n\le b_n<L+\eps\), כלומר \(|c_n-L|<\eps\).
+E|\(-\frac1n\le\frac{\sin n}{n}\le\frac1n\Ra\frac{\sin n}{n}\to0\), וגם \(0<\frac{n!}{n^n}\le\frac1n\Ra\frac{n!}{n^n}\to0\).
+K|thm|סדרה מונוטונית וחסומה מתכנסת
+B|סדרה עולה וחסומה מלעיל מתכנסת ל-\(\sup\{a_n\}\); יורדת וחסומה מלרע מתכנסת ל-\(\inf\{a_n\}\).
+P|תהי \((a_n)\) עולה וחסומה, \(s=\sup\{a_n\}\). יהי \(\eps>0\): קיים \(a_N>s-\eps\). לכל \(n\ge N\): \(s-\eps<a_N\le a_n\le s\), כלומר \(|a_n-s|<\eps\).
+E|\(a_1=\sqrt2,\ a_{n+1}=\sqrt{2+a_n}\): באינדוקציה \(a_n<2\) והסדרה עולה, לכן מתכנסת; מהמעבר לגבול \(L=\sqrt{2+L}\Rightarrow L=2\).
+K|thm|בולצאנו–ויירשטראס
+B|לכל סדרה חסומה יש תת-סדרה מתכנסת.
+P|הסדרה חסומה ב-\([a,b]\). נחצה את הקטע: בחצי מסוים יש אינסוף איברים — נבחר אותו. נמשיך בחצייה ונקבל קטעים מקוננים \([a_k,b_k]\) באורך \(\frac{b-a}{2^k}\), ובכל אחד אינסוף איברים. נבחר מכל קטע איבר עם אינדקס גדול מקודמו. הקצוות מונוטוניים וחסומים והפרשם שואף ל-0, לכן שניהם מתכנסים ל-\(c\), ולפי הסנדוויץ׳ תת-הסדרה מתכנסת ל-\(c\).
+K|thm|קריטריון קושי
+B|סדרה ב-\(\R\) מתכנסת \(\iff\) היא סדרת קושי: לכל \(\eps>0\) קיים \(N\) כך שלכל \(m,n>N\): \(|a_n-a_m|<\eps\).
+D|היתרון: הוכחת התכנסות בלי לדעת את הגבול. ב-\(\Q\) הקריטריון נכשל — זו בדיוק השלמות.
+P|כיוון ראשון: אם \(a_n\to L\), נבחר \(N\) עם \(|a_n-L|<\frac\eps2\) לכל \(n>N\), ואז \(|a_n-a_m|<\eps\).<br>כיוון שני: סדרת קושי חסומה (קחו \(\eps=1\)), לכן יש תת-סדרה \(a_{n_k}\to L\). לכל \(\eps>0\) נבחר \(N\) מתכונת קושי ו-\(n_k>N\) עם \(|a_{n_k}-L|<\frac\eps2\); אז לכל \(n>N\): \(|a_n-L|<\eps\).
+K|frm|גבולות שכדאי לדעת בעל-פה
+B|\[\limn q^n=0\ (|q|<1),\quad \limn\sqrt[n]{n}=1,\quad \limn\sqrt[n]{a}=1\ (a>0),\quad \limn\left(1+\frac1n\right)^n=e\]\[\limn\frac{n^k}{q^n}=0\ (q>1),\qquad \limn\frac{a^n}{n!}=0,\qquad \limn\frac{\ln n}{n^\alpha}=0\ (\alpha>0)\]
+D|סולם הגדילה: \(\ln n\ \ll\ n^\alpha\ \ll\ q^n\ \ll\ n!\ \ll\ n^n\). בגבול של מנה — מחלקים בגורם הדומיננטי.
+K|def|גבול עליון ותחתון — limsup ו-liminf
+B|\(\limsup a_n=\limn\sup_{k\ge n}a_k\), \(\liminf a_n=\limn\inf_{k\ge n}a_k\). לסדרה חסומה הם תמיד קיימים.
+D|אלו הגבול החלקי הגדול והקטן ביותר. סדרה חסומה מתכנסת אם ורק אם \(\limsup a_n=\liminf a_n\), ואז זהו הגבול.
+E|עבור \(a_n=(-1)^n\left(1+\frac1n\right)\): \(\limsup=1,\ \liminf=-1\) — הסדרה מתבדרת.
+K|warn|שלוש מלכודות
+B|(1) מתכנסת גוררת חסומה, אך לא להפך (\((-1)^n\)). (2) \(a_n\to\infty\) אינו גבול מספרי — הסדרה מתבדרת. (3) כלל המנה דורש גבולות סופיים ומכנה שאינו שואף ל-0.
+Q|mc|1|מהו \(\limn\frac{3n^2+1}{2n^2-n}\)?
+O|\(0\)
+O|\(\frac32\)
+O|\(\infty\)
+O|\(1\)
+A|1
+H|חלקו מונה ומכנה ב-\(n^2\).
+S|\(\frac{3+1/n^2}{2-1/n}\to\frac32\).
+Q|open|2|הוכיחו מההגדרה כי \(\limn\frac{2n+1}{n}=2\).
+H|חשבו את \(\left|\frac{2n+1}{n}-2\right|\).
+S|\(\left|\frac{2n+1}{n}-2\right|=\frac1n\). יהי \(\eps>0\); נבחר \(N>\frac1\eps\). לכל \(n>N\): \(\frac1n<\eps\).
+Q|mc|2|הסדרה \(a_n=(-1)^n\) היא:
+O|מתכנסת ל-0
+O|חסומה ומתכנסת
+O|חסומה ומתבדרת
+O|לא חסומה
+A|2
+H|בדקו את תת-הסדרות הזוגיות והאי-זוגיות.
+S|חסומה ע״י 1; הזוגית שואפת ל-1 והאי-זוגית ל-\(-1\), ולכן אין גבול יחיד. \(\limsup=1,\liminf=-1\).
+Q|open|3|תהי \(a_1=1,\ a_{n+1}=\sqrt{2+a_n}\). הוכיחו התכנסות ומצאו את הגבול.
+H|אינדוקציה: עולה וחסומה ע״י 2.
+S|<b>חסימות:</b> \(a_1=1<2\); אם \(a_n<2\) אז \(a_{n+1}=\sqrt{2+a_n}<2\).<br><b>עלייה:</b> \(a_{n+1}^2-a_n^2=2+a_n-a_n^2=-(a_n-2)(a_n+1)>0\) עבור \(0<a_n<2\).<br>עולה וחסומה ולכן מתכנסת ל-\(L\), ו-\(L=\sqrt{2+L}\Rightarrow L^2-L-2=0\Rightarrow L=2\).
+Q|mc|2|\(\limn\frac{n^3}{2^n}\) שווה ל:
+O|\(\infty\)
+O|\(0\)
+O|\(1\)
+O|\(\half\)
+A|1
+H|מעריכי מנצח פולינום.
+S|\(\frac{a_{n+1}}{a_n}=\frac{(n+1)^3}{2n^3}\to\frac12<1\), לכן \(a_n\to0\).
+Q|open|3|הוכיחו בעזרת הסנדוויץ׳ כי \(\limn\frac{\sin(n!)+\cos n}{\sqrt n}=0\).
+H|חסמו את המונה בערך מוחלט.
+S|\(|\sin(n!)+\cos n|\le2\), לכן \(-\frac2{\sqrt n}\le a_n\le\frac2{\sqrt n}\), ושני הקצוות שואפים ל-0.
+Q|mc|2|איזו טענה נכונה על סדרת קושי?
+O|כל סדרת קושי ב-\(\Q\) מתכנסת ב-\(\Q\)
+O|כל סדרת קושי ב-\(\R\) מתכנסת ב-\(\R\)
+O|סדרת קושי עשויה להיות לא חסומה
+O|סדרה מתכנסת אינה בהכרח קושי
+A|1
+H|זו תכונת השלמות.
+S|ב-\(\R\) קריטריון קושי שקול להתכנסות; ב-\(\Q\) הוא נכשל (קירובי \(\sqrt2\)). סדרת קושי תמיד חסומה.
+Q|mc|3|עבור \(a_n=\left(1+\frac2n\right)^{n}\) הגבול הוא:
+O|\(e\)
+O|\(e^2\)
+O|\(2e\)
+O|\(1\)
+A|1
+H|הציבו \(m=n/2\).
+S|\(\left(1+\frac2n\right)^n=\left[\left(1+\frac1{n/2}\right)^{n/2}\right]^2\to e^2\).
+Q|open|2|חשבו \(\limn\left(\sqrt{n+1}-\sqrt n\right)\).
+H|כפלו בצמוד.
+S|\(\sqrt{n+1}-\sqrt n=\frac1{\sqrt{n+1}+\sqrt n}\to0\). ההתכנסות איטית: לשגיאה מתחת ל-0.01 דרוש \(n\ge2500\).
+
+T|series|03|#FF4D9D|טורים אינסופיים ומבחני התכנסות|סכומים חלקיים, טור הנדסי וטלסקופי, השוואה, מנה, שורש, לייבניץ והתכנסות בהחלט.
+K|def|טור וסכומים חלקיים
+B|\(\sum_{n=1}^{\infty}a_n\) מתכנס אם סדרת הסכומים החלקיים \(S_N=\sum_{n=1}^{N}a_n\) מתכנסת, ואז \(\sum a_n=\lim S_N\).
+D|התכנסות טור היא התכנסות סדרה, ולכן כל משפטי הסדרות חלים. השארית \(R_N=\sum_{n>N}a_n\to0\).
+K|frm|טור הנדסי וטור טלסקופי
+B|\[\sum_{n=0}^{\infty}aq^n=\frac{a}{1-q}\quad(|q|<1);\qquad \sum_{n=1}^{\infty}(b_n-b_{n+1})=b_1-\lim b_n\]
+D|ההנדסי מתבדר עבור \(|q|\ge1\) (למעט \(a=0\)), כי \(S_N=a\frac{1-q^{N+1}}{1-q}\).
+E|\(\sum_{n=1}^\infty\frac1{n(n+1)}=\sum\left(\frac1n-\frac1{n+1}\right)=1\); \(\sum_{n=1}^\infty\frac3{2^n}=3\).
+K|thm|תנאי הכרחי להתכנסות
+B|אם \(\sum a_n\) מתכנס אז \(a_n\to0\). ההפך אינו נכון: הטור ההרמוני \(\sum\frac1n\) מתבדר.
+P|\(a_n=S_n-S_{n-1}\to S-S=0\).<br><b>ההרמוני מתבדר:</b> נקבץ \(\half+\left(\frac13+\frac14\right)+\left(\frac15+\dots+\frac18\right)+\dots\); כל קבוצה בת \(2^k\) איברים סכומה \(\ge\half\), לכן \(S_{2^k}\ge1+\frac k2\to\infty\).
+K|thm|ליניאריות ושינוי סופי של איברים
+B|אם \(\sum a_n,\sum b_n\) מתכנסים אז \(\sum(\alpha a_n+\beta b_n)=\alpha\sum a_n+\beta\sum b_n\). שינוי של מספר סופי של איברים אינו משנה התכנסות.
+D|לכן מבחנים אפשר להפעיל החל ממקום מסוים. לעומת זאת סידור מחדש של אינסוף איברים עלול לשנות את הסכום בטור שאינו מתכנס בהחלט.
+K|thm|מבחן ההשוואה וההשוואה הגבולית
+B|אם \(0\le a_n\le b_n\) החל ממקום מסוים: \(\sum b_n\) מתכנס גורר ש-\(\sum a_n\) מתכנס; \(\sum a_n\) מתבדר גורר ש-\(\sum b_n\) מתבדר. אם \(a_n,b_n>0\) ו-\(\lim\frac{a_n}{b_n}=c\in(0,\infty)\) — שניהם מתכנסים או מתבדרים יחד.
+P|הסכומים החלקיים של \(\sum a_n\) עולים וחסומים ע״י \(\sum b_n\), ולכן מתכנסים. בחלק הגבולי, החל ממקום מסוים \(\frac c2 b_n\le a_n\le 2c\,b_n\), ומפעילים השוואה בשני הכיוונים.
+K|thm|מבחן המנה ומבחן השורש
+B|יהי \(a_n>0\). אם \(\lim\frac{a_{n+1}}{a_n}=L\) או \(\lim\sqrt[n]{a_n}=L\): \(L<1\) הטור מתכנס, \(L>1\) מתבדר, \(L=1\) המבחן לא מכריע.
+P|<b>מנה:</b> עבור \(L<r<1\), החל מ-\(N\): \(a_{n+1}\le ra_n\), ולכן \(a_{N+k}\le a_Nr^k\) — השוואה להנדסי מתכנס.<br><b>שורש:</b> עבור \(L<r<1\), החל מ-\(N\): \(\sqrt[n]{a_n}<r\Ra a_n<r^n\). אם \(L>1\) אז \(a_n\) אינו שואף ל-0 והטור מתבדר.
+K|thm|מבחן לייבניץ לטורים מתחלפים
+B|אם \(b_n\downarrow0\) אז \(\sum(-1)^{n-1}b_n\) מתכנס, והשארית מקיימת \(|R_N|\le b_{N+1}\).
+P|הסכומים הזוגיים \(S_{2n}\) עולים והאי-זוגיים \(S_{2n+1}\) יורדים, וכולם חסומים בין \(S_2\) ל-\(S_1\). שתי הסדרות מתכנסות וההפרש \(b_{2n+1}\to0\), לכן אותו גבול. השארית היא טור לייבניץ בעצמו ולכן חסומה ע״י איברו הראשון.
+E|\(\sum\frac{(-1)^{n-1}}{n}=\ln2\) מתכנס בתנאי; דיוק \(10^{-3}\) דורש \(N\ge1000\).
+K|thm|התכנסות בהחלט
+B|אם \(\sum|a_n|\) מתכנס אז \(\sum a_n\) מתכנס, והסכום אינו תלוי בסדר האיברים.
+P|נגדיר \(a_n^+=\max(a_n,0)\le|a_n|\), \(a_n^-=\max(-a_n,0)\le|a_n|\). לפי ההשוואה שני הטורים מתכנסים, ו-\(a_n=a_n^+-a_n^-\).
+D|טור מתכנס שאינו מתכנס בהחלט נקרא מתכנס בתנאי. משפט רימן: בטור כזה אפשר לסדר מחדש ולקבל כל סכום — ולכן אין לסדר מחדש בלי התכנסות בהחלט.
+K|frm|טורי מבחן — סולם ההשוואה
+B|טור \(p\): \(\sum\frac1{n^p}\) מתכנס \(\iff p>1\). הטור \(\sum\frac{1}{n(\ln n)^p}\) מתכנס \(\iff p>1\).
+D|עבור \(p=1\) מתקבל הטור ההרמוני המתבדר. את ההתנהגות קובעים לפי מבחן האינטגרל, ואלה טורי ההשוואה הסטנדרטיים בבחינות.
+K|tip|איך בוחרים מבחן
+B|1) \(a_n\) אינו שואף ל-0 — מתבדר. 2) עצרות או חזקות \(n\) — מנה/שורש. 3) ביטוי רציונלי — השוואה גבולית ל-\(\frac1{n^p}\). 4) סימן מתחלף — קודם בהחלט, ואז לייבניץ. 5) \(\ln n\) — מבחן האינטגרל.
+Q|mc|1|סכום הטור \(\sum_{n=1}^{\infty}\frac{2}{3^n}\) הוא:
+O|\(1\)
+O|\(2\)
+O|\(\frac23\)
+O|מתבדר
+A|0
+H|הנדסי עם \(a=\frac23,\ q=\frac13\).
+S|\(\frac{2/3}{1-1/3}=1\).
+Q|mc|1|הטור \(\sum\frac{1}{\sqrt n}\):
+O|מתכנס כי \(a_n\to0\)
+O|מתבדר — טור \(p\) עם \(p=\half\)
+O|מתכנס בהחלט
+O|מתכנס בתנאי
+A|1
+H|טור \(p\) מתכנס רק עבור \(p>1\).
+S|\(p=\half\le1\) ולכן מתבדר. \(a_n\to0\) הוא תנאי הכרחי בלבד.
+Q|open|2|בדקו התכנסות: \(\sum_{n=1}^{\infty}\frac{n^2+1}{n^4+n}\).
+H|השוואה גבולית ל-\(\frac1{n^2}\).
+S|\(\frac{(n^2+1)/(n^4+n)}{1/n^2}=\frac{n^4+n^2}{n^4+n}\to1\in(0,\infty)\), ו-\(\sum\frac1{n^2}\) מתכנס, לכן גם הטור הנתון מתכנס.
+Q|mc|2|הטור \(\sum_{n=1}^{\infty}\frac{n!}{n^n}\):
+O|מתבדר
+O|מתכנס לפי מבחן המנה (\(L=e^{-1}\))
+O|מתכנס כי \(a_n\to0\)
+O|מבחן המנה לא מכריע
+A|1
+H|\(\frac{a_{n+1}}{a_n}=\left(\frac{n}{n+1}\right)^n\).
+S|\(\frac{a_{n+1}}{a_n}=\left(\frac{n}{n+1}\right)^n=\left(1+\frac1n\right)^{-n}\to e^{-1}<1\), לכן מתכנס.
+Q|open|3|בדקו התכנסות בהחלט/בתנאי של \(\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{\sqrt n}\).
+H|לייבניץ, ובנפרד טור הערכים המוחלטים.
+S|\(b_n=\frac1{\sqrt n}\) יורדת ל-0 ולכן הטור מתכנס לפי לייבניץ. \(\sum\frac1{\sqrt n}\) מתבדר (\(p=\half\)), לכן הטור מתכנס בתנאי.
+Q|mc|3|עבור \(\sum\left(\frac{n}{2n+1}\right)^n\):
+O|מתבדר
+O|מתכנס לפי מבחן השורש (\(L=\half\))
+O|מתכנס לפי לייבניץ
+O|לא ניתן להכריע
+A|1
+H|\(\sqrt[n]{a_n}=\frac{n}{2n+1}\).
+S|\(\sqrt[n]{a_n}\to\half<1\), לכן מתכנס לפי מבחן השורש.
+Q|open|2|חשבו \(\sum_{n=1}^{\infty}\frac{1}{n(n+2)}\).
+H|שברים חלקיים וטלסקופ.
+S|\(\frac1{n(n+2)}=\half\left(\frac1n-\frac1{n+2}\right)\), והסכום החלקי \(\half\left(1+\half-\frac1{N+1}-\frac1{N+2}\right)\to\frac34\).
+Q|mc|3|הטור \(\sum_{n=2}^{\infty}\frac{1}{n\ln n}\):
+O|מתכנס
+O|מתבדר לפי מבחן האינטגרל
+O|מתכנס בהחלט
+O|מתכנס לפי השוואה להרמוני
+A|1
+H|\(\int_2^\infty\frac{dx}{x\ln x}=\ln\ln x\big|_2^\infty\).
+S|הפונקציה חיובית ויורדת והאינטגרל מתבדר, לכן לפי מבחן האינטגרל הטור מתבדר.
+Q|mc|2|אם \(\sum a_n\) מתכנס בהחלט אז:
+O|אפשר לסדר מחדש ולשנות את הסכום
+O|הסכום אינו משתנה בכל סידור מחדש
+O|הטור מתכנס בתנאי
+O|\(a_n\) אינו שואף ל-0
+A|1
+H|התכנסות בהחלט יציבה לסידור.
+S|התכנסות בהחלט גוררת התכנסות, וכל סידור נותן אותו סכום. שינוי סכום אפשרי רק בהתכנסות בתנאי.
+
+T|lim|04|#5AA9FF|גבולות ורציפות של פונקציות|ε–δ והיינה, גבולות יסוד, רציפות, ערך הביניים, ויירשטראס ורציפות במידה שווה.
+K|def|גבול של פונקציה — קושי והיינה
+B|\(\lim_{x\to x_0}f(x)=L\) אם לכל \(\eps>0\) קיים \(\delta>0\) כך שלכל \(0<|x-x_0|<\delta\) מתקיים \(|f(x)-L|<\eps\).
+D|<b>היינה:</b> לכל סדרה \(x_n\to x_0\) עם \(x_n\ne x_0\) מתקיים \(f(x_n)\to L\). ההגדרות שקולות, וערך \(f(x_0)\) אינו משפיע על הגבול ואף לא חייב להיות מוגדר.
+P|<b>קושי גורר היינה:</b> תהי \(x_n\to x_0\). לכל \(\eps>0\) ניקח \(\delta\) מהגדרת קושי ו-\(N\) עם \(|x_n-x_0|<\delta\) לכל \(n>N\); אז \(|f(x_n)-L|<\eps\).<br><b>היינה גורר קושי:</b> בשלילה, קיים \(\eps_0>0\) שלכל \(\delta=\frac1n\) יש \(x_n\) עם \(0<|x_n-x_0|<\frac1n\) ו-\(|f(x_n)-L|\ge\eps_0\). אז \(x_n\to x_0\) אך \(f(x_n)\) אינו שואף ל-\(L\) — סתירה.
+K|thm|אריתמטיקה וסנדוויץ׳ לפונקציות
+B|כללי האריתמטיקה של גבולות סדרות תקפים לפונקציות, וכן הסנדוויץ׳: \(g\le f\le h\) בסביבה מנוקבת ו-\(g,h\to L\) גורר \(f\to L\).
+D|ההוכחה עוברת דרך היינה: כל טענה על גבולות פונקציות נגררת מהטענה המקבילה בסדרות, כולל גבולות חד-צדדיים וגבולות באינסוף.
+K|frm|גבולות יסוד שחובה לזכור
+B|\[\lim_{x\to0}\frac{\sin x}{x}=1,\quad \lim_{x\to0}\frac{1-\cos x}{x^2}=\half,\quad \lim_{x\to0}\frac{e^x-1}{x}=1\]\[\lim_{x\to0}\frac{\ln(1+x)}{x}=1,\quad \lim_{x\to0}\frac{(1+x)^\alpha-1}{x}=\alpha,\quad \lim_{x\to\infty}\left(1+\frac1x\right)^x=e\]
+P|עבור \(0<x<\frac\pi2\) מתקיים \(\sin x<x<\tan x\) (השוואת שטחים במעגל היחידה). חלוקה ב-\(\sin x\) נותנת \(1<\frac{x}{\sin x}<\frac1{\cos x}\), וסנדוויץ׳ נותן את הגבול; הזוגיות של \(\frac{\sin x}{x}\) משלימה ל-\(x<0\).
+E|\(\lim_{x\to0}\frac{\sin5x}{\tan3x}=\lim\frac{\sin5x}{5x}\cdot\frac{3x}{\tan3x}\cdot\frac53=\frac53\).
+K|def|רציפות וסוגי אי-רציפות
+B|\(f\) רציפה ב-\(x_0\) אם \(\lim_{x\to x_0}f(x)=f(x_0)\).
+D|<b>סליקה:</b> הגבול קיים אך שונה מ-\(f(x_0)\) או שאינו מוגדר.<br><b>קפיצה:</b> שני הגבולות החד-צדדיים קיימים וסופיים אך שונים.<br><b>סוג שני:</b> לפחות אחד מהם אינו קיים או אינסופי.
+E|\(\frac{\sin x}{x}\) ב-0 — סליקה; \(\operatorname{sgn}(x)\) ב-0 — קפיצה; \(\sin\frac1x\) ב-0 — סוג שני; \(\frac1x\) ב-0 — סוג שני אינסופי.
+K|thm|רציפות של צירופי פונקציות
+B|סכום, מכפלה ומנה (מכנה שונה מ-0) של רציפות — רציפים; הרכבת רציפות רציפה; כל הפונקציות האלמנטריות רציפות בתחומן.
+D|פולינומים רציפים בכל \(\R\); פונקציות רציונליות רציפות בכל נקודה שבה המכנה שונה מ-0; \(\sin,\cos,\exp,\ln,\sqrt{\ }\) רציפות בתחום הגדרתן.
+K|thm|משפט ערך הביניים — בולצאנו
+B|אם \(f\) רציפה ב-\([a,b]\) ו-\(f(a)f(b)<0\), אז קיים \(c\in(a,b)\) עם \(f(c)=0\). באופן כללי \(f\) מקבלת כל ערך בין \(f(a)\) ל-\(f(b)\).
+P|נניח \(f(a)<0<f(b)\) ונגדיר \(A=\{x\in[a,b]:f(x)<0\}\); \(A\) לא ריקה וחסומה, ולכן \(c=\sup A\) קיים. אם \(f(c)<0\) אז \(f<0\) בסביבת \(c\) ויש איברי \(A\) גדולים מ-\(c\) — סתירה. אם \(f(c)>0\) אז \(f>0\) בסביבת \(c\), ואז \(c-\eps\) חסם מלעיל קטן יותר — סתירה. לכן \(f(c)=0\).
+E|ל-\(f(x)=x^3+x-1\): \(f(0)=-1<0,\ f(1)=1>0\), לכן יש שורש ב-\((0,1)\). זה גם הבסיס לשיטת החצייה.
+K|thm|משפט ויירשטראס
+B|פונקציה רציפה בקטע <b>סגור וחסום</b> חסומה שם ומשיגה מקסימום ומינימום.
+P|<b>חסימות:</b> אחרת קיימת \(x_n\in[a,b]\) עם \(|f(x_n)|>n\). לפי בולצאנו–ויירשטראס \(x_{n_k}\to c\in[a,b]\), ומרציפות \(f(x_{n_k})\to f(c)\) סופי — סתירה.<br><b>השגה:</b> יהי \(M=\sup f\) וסדרה \(f(x_n)\to M\); לתת-סדרה \(x_{n_k}\to c\) ומרציפות \(f(c)=M\).
+K|def|רציפות במידה שווה ומשפט קנטור
+B|\(f\) רציפה במידה שווה ב-\(I\) אם לכל \(\eps>0\) קיים \(\delta>0\) אחיד לכל \(x,y\in I\). <b>קנטור:</b> רציפה בקטע סגור וחסום גוררת רציפות במידה שווה.
+D|ברציפות רגילה \(\delta\) תלוי בנקודה; במידה שווה הוא אחיד. \(\frac1x\) רציפה ב-\((0,1)\) אך לא במ״ש; \(x^2\) רציפה ב-\(\R\) אך לא במ״ש.
+P|בשלילה: קיים \(\eps_0>0\) ולכל \(n\) יש \(x_n,y_n\) עם \(|x_n-y_n|<\frac1n\) ו-\(|f(x_n)-f(y_n)|\ge\eps_0\). לפי בולצאנו–ויירשטראס \(x_{n_k}\to c\), וגם \(y_{n_k}\to c\); מרציפות ההפרש שואף ל-0 — סתירה.
+K|thm|פונקציה הופכית של רציפה
+B|אם \(f\) רציפה וחד-חד-ערכית בקטע אז היא מונוטונית ממש, התמונה קטע, ו-\(f^{-1}\) רציפה ומונוטונית באותו כיוון.
+E|\(\sin\) עולה ממש ב-\([-\frac\pi2,\frac\pi2]\), לכן \(\arcsin\) רציפה ועולה ב-\([-1,1]\); כך מתקבלת רציפות \(\arctan,\ln,\sqrt[n]{\ }\).
+K|warn|רציפות אינה גזירות
+B|\(|x|\) רציפה ב-0 אך לא גזירה שם; קיימת פונקציה רציפה בכל \(\R\) ושאינה גזירה באף נקודה (ויירשטראס). הכיוון הנכון: גזירות גוררת רציפות.
+Q|mc|1|\(\lim_{x\to0}\frac{\sin3x}{x}\) שווה ל:
+O|\(1\)
+O|\(3\)
+O|\(\frac13\)
+O|\(0\)
+A|1
+H|הכפילו וחלקו ב-3.
+S|\(\frac{\sin3x}{x}=3\cdot\frac{\sin3x}{3x}\to3\).
+Q|open|2|הוכיחו מההגדרה (ε–δ) כי \(\lim_{x\to2}(3x-1)=5\).
+H|\(|f(x)-5|=3|x-2|\).
+S|יהי \(\eps>0\); נבחר \(\delta=\frac\eps3\). אם \(0<|x-2|<\delta\) אז \(|(3x-1)-5|=3|x-2|<\eps\).
+Q|mc|2|סוג אי-הרציפות של \(f(x)=\frac{x^2-1}{x-1}\) ב-\(x=1\):
+O|קפיצה
+O|סליקה
+O|סוג שני
+O|הפונקציה רציפה
+A|1
+H|צמצמו את השבר.
+S|עבור \(x\ne1\): \(f(x)=x+1\to2\); הגבול קיים אך \(f(1)\) לא מוגדר, לכן סליקה.
+Q|open|3|הוכיחו של-\(x^3-3x+1=0\) יש שלושה שורשים ממשיים.
+H|בדקו סימנים ב-\(-2,-1,1,2\).
+S|\(f(-2)=-1<0,\ f(-1)=3>0,\ f(1)=-1<0,\ f(2)=3>0\). \(f\) רציפה, ולכן לפי ערך הביניים יש שורש בכל אחד מהקטעים \((-2,-1),(-1,1),(1,2)\) — שלושה, וזה המקסימום למעלה 3.
+Q|mc|2|איזו פונקציה רציפה במידה שווה ב-\((0,1)\)?
+O|\(\frac1x\)
+O|\(\sin\frac1x\)
+O|\(\sqrt x\)
+O|\(\frac1{x^2}\)
+A|2
+H|קנטור על \([0,1]\).
+S|\(\sqrt x\) רציפה ב-\([0,1]\) הסגור ולכן במ״ש שם ובפרט ב-\((0,1)\). האחרות מתפוצצות או מתנדנדות ליד 0.
+Q|mc|3|אם \(f\) רציפה ב-\([a,b]\) אז בהכרח:
+O|גזירה ב-\((a,b)\)
+O|מונוטונית
+O|חסומה ומשיגה מקסימום
+O|חד-חד-ערכית
+A|2
+H|ויירשטראס.
+S|זה משפט ויירשטראס; רציפות אינה גוררת גזירות, מונוטוניות או חד-חד-ערכיות.
+Q|open|2|חשבו \(\lim_{x\to0}\frac{1-\cos x}{x\sin x}\).
+H|שני גבולות יסוד.
+S|\(\frac{1-\cos x}{x^2}\cdot\frac{x}{\sin x}\to\half\cdot1=\half\).
+Q|mc|3|הגדרת היינה שימושית במיוחד כדי:
+O|להוכיח שגבול קיים
+O|להוכיח שגבול אינו קיים בעזרת שתי סדרות
+O|לחשב נגזרות
+O|להוכיח רציפות במ״ש
+A|1
+H|מספיקה דוגמה נגדית אחת.
+S|שתי סדרות השואפות ל-\(x_0\) עם גבולות שונים של \(f\) מוכיחות שהגבול אינו קיים, למשל \(\sin\frac1x\) ב-0.
+
+T|der|05|#FFB020|הנגזרת ומשפטי הערך הממוצע|הגדרת הנגזרת, כללי גזירה, כלל השרשרת, רול, לגראנז׳, קושי, לופיטל ודארבו.
+K|def|הנגזרת בנקודה
+B|\[f'(x_0)=\lim_{h\to0}\frac{f(x_0+h)-f(x_0)}{h}=\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}\]
+D|גיאומטרית: שיפוע המשיק. הנגזרת קיימת אם ורק אם שתי הנגזרות החד-צדדיות קיימות ושוות.
+E|\(x^2\): \(\frac{(x+h)^2-x^2}{h}=2x+h\to2x\). עבור \(|x|\) ב-0 הנגזרות החד-צדדיות הן \(\pm1\).
+K|thm|גזירות גוררת רציפות
+B|אם \(f\) גזירה ב-\(x_0\) אז היא רציפה שם.
+P|\(\lim_{x\to x_0}(f(x)-f(x_0))=\lim\frac{f(x)-f(x_0)}{x-x_0}\cdot(x-x_0)=f'(x_0)\cdot0=0\).
+K|frm|טבלת נגזרות וכללי גזירה
+B|\[(x^\alpha)'=\alpha x^{\alpha-1},\ (e^x)'=e^x,\ (\ln x)'=\frac1x,\ (\sin x)'=\cos x,\ (\cos x)'=-\sin x,\ (\tan x)'=\frac1{\cos^2x}\]\[(\arcsin x)'=\frac1{\sqrt{1-x^2}},\quad(\arctan x)'=\frac1{1+x^2},\quad (a^x)'=a^x\ln a\]\[(f\pm g)'=f'\pm g',\quad (fg)'=f'g+fg',\quad \left(\frac fg\right)'=\frac{f'g-fg'}{g^2}\]
+P|כלל המכפלה: \(\frac{f(x+h)g(x+h)-f(x)g(x)}{h}=\frac{f(x+h)-f(x)}{h}g(x+h)+f(x)\frac{g(x+h)-g(x)}{h}\to f'g+fg'\).
+K|thm|כלל השרשרת
+B|אם \(g\) גזירה ב-\(x_0\) ו-\(f\) גזירה ב-\(g(x_0)\), אז \((f\circ g)'(x_0)=f'(g(x_0))\cdot g'(x_0)\).
+P|נגדיר \(\varphi(y)=\frac{f(y)-f(g(x_0))}{y-g(x_0)}\) עבור \(y\ne g(x_0)\) ו-\(\varphi(g(x_0))=f'(g(x_0))\); \(\varphi\) רציפה. אז \(\frac{f(g(x))-f(g(x_0))}{x-x_0}=\varphi(g(x))\cdot\frac{g(x)-g(x_0)}{x-x_0}\), ובגבול מתקבל \(f'(g(x_0))g'(x_0)\).
+E|\((\sin(x^2))'=2x\cos(x^2)\); \(\left(e^{\sqrt x}\right)'=\frac{e^{\sqrt x}}{2\sqrt x}\).
+K|thm|נגזרת של פונקציה הופכית
+B|אם \(f\) גזירה ומונוטונית ממש, \(f'(x_0)\ne0\) ו-\(y_0=f(x_0)\), אז \((f^{-1})'(y_0)=\frac1{f'(x_0)}\).
+P|\(f^{-1}\) רציפה, לכן \(y\to y_0\) גורר \(x\to x_0\), ו-\(\frac{f^{-1}(y)-f^{-1}(y_0)}{y-y_0}=\frac{x-x_0}{f(x)-f(x_0)}\to\frac1{f'(x_0)}\).
+E|\(y=\arcsin x\Ra(\arcsin x)'=\frac1{\cos y}=\frac1{\sqrt{1-x^2}}\).
+K|thm|משפט פרמה
+B|אם \(x_0\) קיצון מקומי <b>פנימי</b> ו-\(f\) גזירה בה, אז \(f'(x_0)=0\).
+P|במקסימום מקומי: עבור \(h>0\) המנה \(\le0\) ולכן הנגזרת הימנית \(\le0\); עבור \(h<0\) המנה \(\ge0\) ולכן השמאלית \(\ge0\). כיוון שהנגזרת קיימת — היא 0.
+D|ההפך לא נכון (\(x^3\) ב-0), והנקודה חייבת להיות פנימית (\(f(x)=x\) ב-\([0,1]\)).
+K|thm|משפט רול
+B|אם \(f\) רציפה ב-\([a,b]\), גזירה ב-\((a,b)\) ו-\(f(a)=f(b)\), אז קיים \(c\in(a,b)\) עם \(f'(c)=0\).
+P|לפי ויירשטראס \(f\) משיגה \(M\) ו-\(m\). אם \(M=m\) היא קבועה. אחרת לפחות אחד מהם שונה מ-\(f(a)=f(b)\) ומתקבל בנקודה פנימית \(c\), ולפי פרמה \(f'(c)=0\).
+K|thm|משפט לגראנז׳ — הערך הממוצע
+B|אם \(f\) רציפה ב-\([a,b]\) וגזירה ב-\((a,b)\), אז קיים \(c\in(a,b)\) עם \[f'(c)=\frac{f(b)-f(a)}{b-a}\]
+P|נגדיר \(g(x)=f(x)-f(a)-\frac{f(b)-f(a)}{b-a}(x-a)\). אז \(g(a)=g(b)=0\), ולפי רול קיים \(c\) עם \(g'(c)=0\), כלומר \(f'(c)=\frac{f(b)-f(a)}{b-a}\).
+D|זה המשפט המרכזי של הדיפרנציאלי: הוא מתרגם מידע על הנגזרת למידע על הפונקציה — מונוטוניות, קבועות ואי-שוויונים.
+E|\(|\sin a-\sin b|\le|a-b|\): לפי לגראנז׳ \(\sin a-\sin b=\cos(c)(a-b)\) ו-\(|\cos c|\le1\).
+K|thm|משפט קושי וכלל לופיטל
+B|<b>קושי:</b> בתנאי רול ל-\(f,g\) עם \(g'\ne0\) קיים \(c\) עם \(\frac{f(b)-f(a)}{g(b)-g(a)}=\frac{f'(c)}{g'(c)}\).<br><b>לופיטל:</b> בצורת \(\frac00\) או \(\frac\infty\infty\), אם \(\lim\frac{f'}{g'}\) קיים אז \(\lim\frac fg=\lim\frac{f'}{g'}\).
+P|<b>קושי:</b> רול על \(h(x)=(f(b)-f(a))g(x)-(g(b)-g(a))f(x)\), שכן \(h(a)=h(b)\).<br><b>לופיטל:</b> נשלים \(f(x_0)=g(x_0)=0\); לפי קושי ב-\([x_0,x]\) קיים \(\xi_x\) עם \(\frac{f(x)}{g(x)}=\frac{f'(\xi_x)}{g'(\xi_x)}\), וכאשר \(x\to x_0\) גם \(\xi_x\to x_0\).
+D|חובה לבדוק: צורת אי-הוודאות, גזירות בסביבה, \(g'\ne0\) וקיום גבול מנת הנגזרות. צורות \(0\cdot\infty,\ 1^\infty,\ 0^0\) ממירים קודם, לרוב בעזרת \(\ln\).
+K|thm|משפט דארבו
+B|נגזרת מקיימת את תכונת ערך הביניים גם אם אינה רציפה.
+D|מסקנה: לנגזרת אין אי-רציפות קפיצה. ל-\(\operatorname{sgn}(x)\) אין קדומה ב-\(\R\) אף על פי שהיא אינטגרבילית.
+K|frm|נגזרות מסדר גבוה ונוסחת לייבניץ
+B|\[(fg)^{(n)}=\sum_{k=0}^{n}\binom nk f^{(k)}g^{(n-k)},\qquad (\sin x)^{(n)}=\sin\left(x+\frac{n\pi}2\right),\qquad (e^{ax})^{(n)}=a^ne^{ax}\]
+E|\(\left(x^2e^x\right)^{(n)}=e^x\left(x^2+2nx+n(n-1)\right)\).
+Q|mc|1|הנגזרת של \(f(x)=x\ln x\) היא:
+O|\(\ln x\)
+O|\(\ln x+1\)
+O|\(\frac1x\)
+O|\(\frac{\ln x}{x}\)
+A|1
+H|כלל המכפלה.
+S|\(f'=\ln x+x\cdot\frac1x=\ln x+1\).
+Q|open|2|חשבו את \(\lim_{x\to0}\frac{e^x-1-x}{x^2}\) בשתי דרכים.
+H|לופיטל פעמיים, או פיתוח מקלאורן.
+S|<b>לופיטל:</b> \(\frac{e^x-1}{2x}\) שוב \(\frac00\), ואז \(\frac{e^x}2\to\half\).<br><b>טיילור:</b> \(e^x-1-x=\frac{x^2}2+o(x^2)\), ולכן הגבול \(\half\).
+Q|mc|2|אם \(f'(x)>0\) לכל \(x\in(a,b)\) אז:
+O|\(f\) קבועה
+O|\(f\) עולה ממש
+O|\(f\) קמורה
+O|\(f\) חסומה
+A|1
+H|לגראנז׳ על \([x,y]\).
+S|\(f(y)-f(x)=f'(c)(y-x)>0\) לכל \(x<y\).
+Q|open|3|הוכיחו בעזרת לגראנז׳ כי \(\ln(1+x)\le x\) לכל \(x>-1\).
+H|הפעילו לגראנז׳ על \(\ln(1+t)\) בין 0 ל-\(x\).
+S|קיים \(c\) בין 0 ל-\(x\) עם \(\ln(1+x)=\frac{x}{1+c}\). עבור \(x>0\): \(1+c>1\) ולכן \(\frac{x}{1+c}<x\). עבור \(-1<x<0\): \(0<1+c<1\), והכפלת המספר השלילי \(x\) בגורם גדול מ-1 מקטינה אותו, ולכן שוב \(\frac{x}{1+c}<x\). שוויון רק ב-\(x=0\).
+Q|mc|2|הפונקציה \(f(x)=|x|\) ב-\(x=0\):
+O|גזירה ורציפה
+O|רציפה אך לא גזירה
+O|גזירה אך לא רציפה
+O|לא רציפה
+A|1
+H|נגזרות חד-צדדיות.
+S|הימנית 1 והשמאלית \(-1\), לכן לא גזירה; רציפה כי \(\lim|x|=0=f(0)\).
+Q|mc|3|מתי מותר להשתמש בלופיטל?
+O|בכל גבול של מנה
+O|בצורות \(\frac00\) או \(\frac\infty\infty\) כשגבול מנת הנגזרות קיים
+O|רק לפולינומים
+O|כשהמכנה שואף ל-0 בלבד
+A|1
+H|תנאי המשפט.
+S|נדרשים: צורת אי-וודאות, גזירות בסביבה, \(g'\ne0\) וקיום \(\lim\frac{f'}{g'}\).
+Q|open|2|מצאו את \(c\) ממשפט רול עבור \(f(x)=x^2-4x+3\) ב-\([1,3]\).
+H|\(f(1)=f(3)=0\).
+S|\(f'(x)=2x-4=0\Ra c=2\in(1,3)\).
+Q|mc|3|\(\lim_{x\to0^+}x\ln x\) שווה ל:
+O|\(0\)
+O|\(-\infty\)
+O|\(-1\)
+O|\(1\)
+A|0
+H|המירו ל-\(\frac{\ln x}{1/x}\).
+S|לופיטל: \(\frac{1/x}{-1/x^2}=-x\to0\).
+
+T|invest|06|#9BE832|חקירת פונקציות|מונוטוניות, קיצון מקומי וגלובלי, קמירות, פיתול, אסימפטוטות וסקיצה.
+K|thm|סימן הנגזרת ומונוטוניות
+B|בקטע: \(f'>0\) גורר עלייה ממש; \(f'<0\) גורר ירידה ממש; \(f'\equiv0\) גורר פונקציה קבועה.
+P|לכל \(x<y\), לגראנז׳ נותן \(f(y)-f(x)=f'(c)(y-x)\); סימן \(f'(c)\) קובע. אם \(f'\equiv0\) ההפרש 0 לכל זוג.
+D|מסקנה: שתי פונקציות עם אותה נגזרת בקטע נבדלות בקבוע — הבסיס לאינטגרל הלא מסוים.
+K|def|קיצון מקומי וגלובלי ומבחני הקיצון
+B|<b>מבחן ראשון:</b> \(f'\) מחליפה סימן \(+\to-\) — מקסימום מקומי, \(-\to+\) — מינימום.<br><b>מבחן שני:</b> \(f'(x_0)=0,\ f''(x_0)>0\) — מינימום; \(f''(x_0)<0\) — מקסימום.
+D|נקודה קריטית: \(f'=0\) או שהנגזרת אינה קיימת. אם \(f''(x_0)=0\) המבחן השני לא מכריע.
+E|\(f=x^3-3x\): \(f'=3x^2-3=0\Ra x=\pm1\); \(f''=6x\) ולכן מינימום ב-1 (\(f=-2\)) ומקסימום ב-\(-1\) (\(f=2\)).
+K|def|קמירות ונקודת פיתול
+B|\(f\) קמורה בקטע אם הגרף מעל כל משיק; שקול ל-\(f''\ge0\). נקודת פיתול — נקודה שבה הקמירות מתחלפת.
+D|תנאי הכרחי: \(f''(x_0)=0\), אך לא מספיק — ל-\(x^4\) אין פיתול ב-0. נדרשת החלפת סימן של \(f''\).
+E|\(x^3\): \(f''=6x\) מחליפה סימן ולכן פיתול ב-\((0,0)\). \(x^4\): \(f''=12x^2\ge0\) ולכן אין פיתול.
+K|frm|אסימפטוטות
+B|<b>אנכית:</b> \(x=a\) אם \(\lim_{x\to a^\pm}f=\pm\infty\).<br><b>אופקית:</b> \(y=L\) אם \(\lim_{x\to\pm\infty}f=L\).<br><b>משופעת:</b> \(y=mx+b\) עם \(m=\lim\frac{f(x)}{x}\), \(b=\lim(f(x)-mx)\).
+E|\(f=\frac{x^2+1}{x}\): אנכית \(x=0\); \(m=1,\ b=0\) ולכן משופעת \(y=x\).
+K|thm|קיצון גלובלי בקטע סגור
+B|פונקציה רציפה ב-\([a,b]\) משיגה קיצון גלובלי בקצוות או בנקודות קריטיות — משווים ערכים.
+D|מבוסס על ויירשטראס ופרמה. בקטע פתוח או לא חסום בודקים גם גבולות.
+K|tip|צ׳ק-ליסט לחקירה מלאה
+B|1) תחום וסימטריה. 2) חיתוך עם הצירים וסימנים. 3) אסימפטוטות. 4) \(f'\): עלייה/ירידה וקיצון. 5) \(f''\): קמירות ופיתול. 6) טבלה. 7) סקיצה.
+E|<b>\(f(x)=xe^{-x}\):</b> תחום \(\R\), \(f=0\iff x=0\); \(f'=e^{-x}(1-x)\) ולכן מקסימום \((1,e^{-1})\); \(f''=e^{-x}(x-2)\) ולכן פיתול ב-\((2,2e^{-2})\); \(y=0\) אופקית ב-\(+\infty\), ו-\(f\to-\infty\) ב-\(-\infty\).
+K|warn|שתי טעויות קלאסיות
+B|(1) \(f'(x_0)=0\) לא מבטיח קיצון (\(x^3\)). (2) קיצון מקומי אינו גלובלי, ובקטע פתוח ייתכן שאין קיצון גלובלי (\(f(x)=x\) ב-\((0,1)\)).
+Q|mc|1|תחומי העלייה של \(f(x)=x^3-3x\):
+O|\((-1,1)\)
+O|\((-\infty,-1)\cup(1,\infty)\)
+O|כל \(\R\)
+O|\((0,\infty)\)
+A|1
+H|\(f'=3(x^2-1)\).
+S|\(f'>0\iff|x|>1\).
+Q|open|2|חקרו את \(f(x)=\frac{x}{1+x^2}\) ומצאו קיצון גלובלי.
+H|\(f'=\frac{1-x^2}{(1+x^2)^2}\).
+S|תחום \(\R\), אי-זוגית, \(f(0)=0\). \(f'=0\) ב-\(x=\pm1\): מינימום \(-\half\) ב-\(-1\), מקסימום \(\half\) ב-1. \(\lim_{x\to\pm\infty}f=0\) ולכן אופקית \(y=0\), אין אנכית. הקיצון הגלובליים הם \(\pm\half\).
+Q|mc|2|נקודת הפיתול של \(f(x)=x^3-6x^2\):
+O|\(x=0\)
+O|\(x=2\)
+O|\(x=4\)
+O|אין
+A|1
+H|\(f''=6x-12\).
+S|\(f''=0\) ב-\(x=2\) עם החלפת סימן, לכן פיתול ב-\((2,-16)\).
+Q|open|3|מצאו את האסימפטוטה המשופעת של \(f(x)=\frac{x^2+3}{x-1}\).
+H|\(m=\lim f/x\), ואז \(b=\lim(f-mx)\).
+S|\(m=\lim\frac{x^2+3}{x(x-1)}=1\); \(b=\lim\frac{x+3}{x-1}=1\), לכן \(y=x+1\). בנוסף אנכית \(x=1\).
+Q|mc|2|אם \(f'(x_0)=0\) ו-\(f''(x_0)=0\) אז:
+O|בהכרח מינימום
+O|בהכרח פיתול
+O|לא ניתן להכריע בלי בדיקה נוספת
+O|בהכרח מקסימום
+A|2
+H|השוו \(x^3\) ו-\(x^4\).
+S|ב-\(x^3\) פיתול וב-\(x^4\) מינימום — שתיהן מקיימות \(f'=f''=0\).
+Q|open|3|מצאו את המקסימום של \(f(x)=x^{1/x}\) עבור \(x>0\).
+H|גזרו את \(\ln f=\frac{\ln x}{x}\).
+S|\(g=\frac{\ln x}x,\ g'=\frac{1-\ln x}{x^2}=0\Ra x=e\), חיובי לפניו ושלילי אחריו, לכן מקסימום גלובלי \(e^{1/e}\approx1.4447\).
+Q|mc|2|האסימפטוטה האופקית של \(f(x)=\frac{2x^2-1}{x^2+3}\):
+O|\(y=0\)
+O|\(y=2\)
+O|\(y=-\frac13\)
+O|אין
+A|1
+H|חלקו ב-\(x^2\).
+S|\(\frac{2-1/x^2}{1+3/x^2}\to2\).
+Q|mc|3|פונקציה רציפה ב-\([a,b]\) וגזירה ב-\((a,b)\) משיגה מקסימום גלובלי:
+O|רק בנקודה קריטית
+O|רק בקצה
+O|בקצה או בנקודה קריטית
+O|ייתכן שלא תשיג
+A|2
+H|ויירשטראס ופרמה.
+S|ויירשטראס מבטיח השגה; בנקודה פנימית פרמה מחייבת \(f'=0\).
+
+T|taylor|07|#B49BFF|פולינום טיילור וקירובים|נוסחת טיילור, שארית לגראנז׳ ופאנו, פיתוחי מקלאורן וחישוב גבולות.
+K|def|פולינום טיילור מסדר n סביב a
+B|\[P_n(x)=\sum_{k=0}^{n}\frac{f^{(k)}(a)}{k!}(x-a)^k\]
+D|הפולינום היחיד ממעלה \(\le n\) שנגזרותיו עד סדר \(n\) ב-\(a\) מתלכדות עם אלו של \(f\). עבור \(a=0\) — פולינום מקלאורן.
+E|\(e^x\) סביב 0: \(P_n=1+x+\frac{x^2}2+\dots+\frac{x^n}{n!}\).
+K|thm|משפט טיילור עם שארית לגראנז׳
+B|אם \(f\) גזירה \(n+1\) פעמים בקטע המכיל את \(a\) ואת \(x\), אז קיים \(\xi\) ביניהן עם \[f(x)=P_n(x)+R_n(x),\qquad R_n(x)=\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-a)^{n+1}\]
+P|נגדיר \(F(t)=f(x)-\sum_{k=0}^{n}\frac{f^{(k)}(t)}{k!}(x-t)^k\) ו-\(G(t)=(x-t)^{n+1}\). אז \(F(x)=G(x)=0\), \(F'(t)=-\frac{f^{(n+1)}(t)}{n!}(x-t)^n\) ו-\(G'(t)=-(n+1)(x-t)^n\). לפי משפט קושי ב-\([a,x]\) קיים \(\xi\) עם \(\frac{F(a)}{G(a)}=\frac{f^{(n+1)}(\xi)}{(n+1)!}\), וזהו \(\frac{R_n(x)}{(x-a)^{n+1}}\).
+D|עבור \(n=0\) מתקבל משפט לגראנז׳. חסם שגיאה: אם \(|f^{(n+1)}|\le M\) אז \(|R_n(x)|\le\frac{M|x-a|^{n+1}}{(n+1)!}\).
+K|frm|שארית פאנו ויחידות הפיתוח
+B|אם \(f\) גזירה \(n\) פעמים ב-\(a\) אז \(f(x)=P_n(x)+o((x-a)^n)\), והפיתוח יחיד.
+D|פאנו נוח לגבולות (מידע מקומי); לגראנז׳ נוח לקירוב מספרי עם חסם שגיאה.
+K|frm|פיתוחי מקלאורן שחובה לשנן
+B|\[e^x=\sum_{k=0}^{n}\frac{x^k}{k!}+o(x^n),\qquad \sin x=x-\frac{x^3}{6}+\frac{x^5}{120}+o(x^6),\qquad \cos x=1-\frac{x^2}{2}+\frac{x^4}{24}+o(x^5)\]\[\ln(1+x)=x-\frac{x^2}2+\frac{x^3}3-\dots,\qquad \frac1{1-x}=\sum_{k=0}^{n}x^k+o(x^n),\qquad (1+x)^\alpha=1+\alpha x+\frac{\alpha(\alpha-1)}2x^2+\dots\]\[\arctan x=x-\frac{x^3}3+\frac{x^5}5-\dots\]
+D|תחומי התכנסות: \(e^x,\sin,\cos\) לכל \(x\); \(\ln(1+x)\) ב-\((-1,1]\); \(\frac1{1-x}\) ו-\((1+x)^\alpha\) ב-\((-1,1)\); \(\arctan\) ב-\([-1,1]\).
+K|thm|חישוב גבולות בעזרת פיתוחים
+B|מחליפים כל פונקציה בפיתוח עד הסדר שמבטל את הצמצומים, ומקבלים את הגבול מיד.
+P|פאנו מבטיחה שהשארית היא \(o(x^n)\), ולכן לאחר חלוקה בחזקה המתאימה היא שואפת ל-0.
+E|\(\lim_{x\to0}\frac{\sin x-x}{x^3}\): המונה \(-\frac{x^3}6+o(x^3)\), ולכן הגבול \(-\frac16\).
+K|tip|כללי עבודה עם פיתוחים
+B|מותר לחבר, להכפיל, להרכיב ולגזור איבר-איבר תוך שמירה על סדר השארית. פתחו עד האיבר הראשון שאינו מתבטל.
+K|frm|קירוב מספרי עם חסם שגיאה
+B|\(\sqrt{1+x}\approx1+\frac x2-\frac{x^2}8\); \(\ e\approx\sum_{k=0}^{n}\frac1{k!}\) עם שגיאה \(\le\frac3{(n+1)!}\).
+E|\(\sqrt{1.02}\approx1.00995\), והשגיאה \(\le\frac{3/8}{6}(0.02)^3=5\cdot10^{-7}\).
+K|warn|מתי טיילור נכשל
+B|נדרשת גזירות \(n+1\) פעמים בקטע: \(\ln x\) סביב 0 אינו מוגדר, \(|x|\) אינה גזירה ב-0, ולטור של \(\frac1{1-x}\) רדיוס התכנסות 1.
+Q|mc|1|פולינום מקלאורן מסדר 2 של \(e^x\):
+O|\(1+x\)
+O|\(1+x+\frac{x^2}2\)
+O|\(x+\frac{x^2}2\)
+O|\(1+x+x^2\)
+A|1
+H|כל הנגזרות ב-0 שוות 1.
+S|\(P_2=1+x+\frac{x^2}{2!}\).
+Q|open|2|חשבו \(\lim_{x\to0}\frac{\cos x-1+\frac{x^2}2}{x^4}\).
+H|פתחו \(\cos x\) עד סדר 4.
+S|המונה \(=\frac{x^4}{24}+o(x^4)\), ולכן הגבול \(\frac1{24}\).
+Q|mc|2|המקדם של \(x^3\) בפיתוח מקלאורן של \(\sin x\):
+O|\(\frac16\)
+O|\(-\frac16\)
+O|\(\frac13\)
+O|\(0\)
+A|1
+H|\(\sin x=x-\frac{x^3}{3!}+\dots\)
+S|\(-\frac1{3!}=-\frac16\).
+Q|open|3|כמה איברים של \(\sum\frac1{k!}\) דרושים לחישוב \(e\) בדיוק \(10^{-4}\)?
+H|\(|R_n|\le\frac{e}{(n+1)!}<\frac3{(n+1)!}\).
+S|דרוש \((n+1)!>30000\); \(7!=5040\) קטן, \(8!=40320\) מספיק, לכן \(n=7\), כלומר 8 איברים (עד \(\frac1{7!}\)).
+Q|mc|2|\(\lim_{x\to0}\frac{\ln(1+x)-x}{x^2}\):
+O|\(0\)
+O|\(-\half\)
+O|\(\half\)
+O|\(-1\)
+A|1
+H|\(\ln(1+x)=x-\frac{x^2}2+\dots\)
+S|המונה \(-\frac{x^2}2+o(x^2)\), ולכן \(-\half\).
+Q|mc|3|שארית לגראנז׳ דורשת:
+O|רציפות בלבד
+O|גזירות \(n\) פעמים בנקודה
+O|גזירות \(n+1\) פעמים בקטע בין \(a\) ל-\(x\)
+O|שהפונקציה אנליטית
+A|2
+H|המשפט משתמש במשפט קושי על הקטע.
+S|נדרשת גזירות \(n+1\) פעמים בקטע; פאנו דורשת רק \(n\) פעמים בנקודה.
+Q|open|2|כתבו פיתוח מקלאורן עד סדר 3 של \(\sqrt{1+x}\).
+H|בינום מוכלל עם \(\alpha=\half\).
+S|\(1+\frac x2-\frac{x^2}8+\frac{x^3}{16}+o(x^3)\).
+Q|mc|3|הפיתוח של \(\frac1{1+x^2}\) עד סדר 4:
+O|\(1+x^2+x^4\)
+O|\(1-x^2+x^4\)
+O|\(1-x+x^2\)
+O|\(1-2x^2+x^4\)
+A|1
+H|הציבו \(u=-x^2\) בטור ההנדסי.
+S|\(\frac1{1-u}=1+u+u^2+\dots\), ולכן \(1-x^2+x^4+o(x^4)\).
+
+T|anti|08|#34D399|אינטגרל לא מסוים ושיטות אינטגרציה|פונקציה קדומה, טבלת אינטגרלים, הצבה, אינטגרציה בחלקים, שברים חלקיים וטריגונומטריה.
+K|def|פונקציה קדומה
+B|\(F\) קדומה של \(f\) בקטע אם \(F'=f\) שם. סימון: \(\int f(x)\,dx=F(x)+C\).
+D|לא לכל פונקציה יש קדומה (למשל \(\operatorname{sgn}\) ב-\(\R\), לפי דארבו), אך לכל פונקציה רציפה בקטע יש קדומה — זה המשפט היסודי.
+K|thm|יחידות הקדומה עד כדי קבוע
+B|אם \(F'=G'=f\) בקטע, אז \(F-G\) קבועה שם.
+P|\((F-G)'=0\) בקטע, ולפי לגראנז׳ פונקציה שנגזרתה מתאפסת בקטע היא קבועה.
+D|הטענה נכונה בקטע: באיחוד קטעים הקבועים עשויים להיות שונים, למשל עבור \(\frac1x\) ב-\(\R\setminus\{0\}\).
+K|frm|טבלת אינטגרלים בסיסית
+B|\[\int x^\alpha dx=\frac{x^{\alpha+1}}{\alpha+1}+C\ (\alpha\ne-1),\quad \int\frac{dx}{x}=\ln|x|+C,\quad \int e^xdx=e^x+C\]\[\int\sin x\,dx=-\cos x+C,\quad \int\cos x\,dx=\sin x+C,\quad \int\frac{dx}{\cos^2x}=\tan x+C\]\[\int\frac{dx}{1+x^2}=\arctan x+C,\quad \int\frac{dx}{\sqrt{1-x^2}}=\arcsin x+C,\quad \int\frac{dx}{x^2+a^2}=\frac1a\arctan\frac xa+C\]\[\int\frac{dx}{x^2-a^2}=\frac1{2a}\ln\left|\frac{x-a}{x+a}\right|+C,\qquad \int\frac{dx}{\sqrt{x^2\pm a^2}}=\ln\left|x+\sqrt{x^2\pm a^2}\right|+C\]
+K|frm|אינטגרציה בהצבה
+B|\[\int f(g(x))g'(x)\,dx=F(g(x))+C,\qquad F'=f\]
+D|בכיוון ההפוך (\(x=\varphi(t)\)): \(\int f(x)dx=\int f(\varphi(t))\varphi'(t)dt\), ובסוף חוזרים ל-\(x\). במסוים — מעדכנים גם את הגבולות.
+E|\(\int\frac{2x}{1+x^2}dx\): \(u=1+x^2\) ולכן \(\ln(1+x^2)+C\). \(\int\tan x\,dx=-\ln|\cos x|+C\).
+K|thm|אינטגרציה בחלקים
+B|\[\int u(x)v'(x)\,dx=u(x)v(x)-\int u'(x)v(x)\,dx\]
+P|נגזור מכפלה: \((uv)'=u'v+uv'\); נעביר אגפים ונבצע אינטגרציה.
+D|בחירת \(u\) לפי LIATE: לוגריתם, הופכית-טריגונומטרית, אלגברית, טריגונומטרית, מעריכית.
+E|\(\int xe^xdx=xe^x-e^x+C\); \(\int\ln x\,dx=x\ln x-x+C\); \(\int e^x\sin x\,dx=\frac{e^x(\sin x-\cos x)}2+C\).
+K|frm|שברים חלקיים
+B|פונקציה רציונלית \(\frac PQ\) עם \(\deg P<\deg Q\) מתפרקת לסכום שברים \(\frac{A}{(x-a)^k}\) ו-\(\frac{Bx+C}{(x^2+px+q)^k}\).
+D|אם \(\deg P\ge\deg Q\) — קודם חילוק פולינומים. מקדמים מוצאים בעזרת הצבת שורשים או השוואת מקדמים.
+E|\(\int\frac{dx}{x^2-1}=\half\int\left(\frac1{x-1}-\frac1{x+1}\right)dx=\half\ln\left|\frac{x-1}{x+1}\right|+C\).
+K|frm|אינטגרלים טריגונומטריים
+B|\[\sin^2x=\frac{1-\cos2x}2,\quad \cos^2x=\frac{1+\cos2x}2,\quad \sin A\cos B=\half[\sin(A+B)+\sin(A-B)]\]
+D|חזקה אי-זוגית של \(\sin\) — \(t=\cos x\); של \(\cos\) — \(t=\sin x\); שתיהן זוגיות — זווית כפולה. לכל רציונלית ב-\(\sin,\cos\): \(t=\tan\frac x2\), ואז \(\sin x=\frac{2t}{1+t^2},\ \cos x=\frac{1-t^2}{1+t^2},\ dx=\frac{2dt}{1+t^2}\).
+E|\(\int\sin^3x\,dx=-\cos x+\frac{\cos^3x}3+C\) (הצבה \(t=\cos x\)).
+K|warn|שכחת C וגבולות תחום
+B|חסר \(C\) זו טעות; \(\int\frac{dx}x=\ln|x|+C\) ולא \(\ln x\); ואין לעבור נקודה סינגולרית באינטגרל מסוים בלי לפצל.
+Q|mc|1|\(\int xe^{x}dx\) שווה ל:
+O|\(xe^x+C\)
+O|\(e^x(x-1)+C\)
+O|\(\frac{x^2}2e^x+C\)
+O|\(e^x+x+C\)
+A|1
+H|בחלקים עם \(u=x\).
+S|\(xe^x-\int e^xdx=e^x(x-1)+C\).
+Q|mc|1|\(\int\frac{dx}{x}\) שווה ל:
+O|\(\ln x+C\)
+O|\(\ln|x|+C\)
+O|\(-\frac1{x^2}+C\)
+O|\(\frac{x^2}2+C\)
+A|1
+H|התחום כולל גם \(x<0\).
+S|\(\ln|x|+C\): עבור \(x<0\), \(\frac{d}{dx}\ln(-x)=\frac1x\).
+Q|open|2|חשבו \(\int\frac{x}{\sqrt{1+x^2}}dx\).
+H|הצבה \(u=1+x^2\).
+S|\(\half\int u^{-1/2}du=\sqrt u+C=\sqrt{1+x^2}+C\).
+Q|open|2|חשבו \(\int\ln x\,dx\).
+H|בחלקים עם \(u=\ln x,\ v'=1\).
+S|\(x\ln x-\int x\cdot\frac1x dx=x\ln x-x+C\).
+Q|mc|3|\(\int\frac{dx}{x^2-4}\) שווה ל:
+O|\(\frac14\ln\left|\frac{x-2}{x+2}\right|+C\)
+O|\(\half\arctan\frac x2+C\)
+O|\(\ln|x^2-4|+C\)
+O|\(\frac14\ln\left|\frac{x+2}{x-2}\right|+C\)
+A|0
+H|\(\frac1{(x-2)(x+2)}=\frac14\left(\frac1{x-2}-\frac1{x+2}\right)\).
+S|אינטגרציה נותנת \(\frac14\ln\left|\frac{x-2}{x+2}\right|+C\).
+Q|mc|2|\(\int\sin^2x\,dx\) שווה ל:
+O|\(\frac{\sin^3x}3+C\)
+O|\(\frac x2-\frac{\sin2x}4+C\)
+O|\(-\frac{\cos^3x}3+C\)
+O|\(\frac x2+\frac{\sin2x}4+C\)
+A|1
+H|זהות זווית כפולה.
+S|\(\int\frac{1-\cos2x}2dx=\frac x2-\frac{\sin2x}4+C\).
+Q|open|3|חשבו \(\int e^x\sin x\,dx\).
+H|פעמיים בחלקים — מתקבלת משוואה בנעלם \(I\).
+S|\(I=e^x\sin x-\int e^x\cos x\,dx\) ו-\(\int e^x\cos x\,dx=e^x\cos x+I\), לכן \(I=e^x\sin x-e^x\cos x-I\Ra I=\frac{e^x(\sin x-\cos x)}2+C\).
+Q|mc|2|שתי קדומות של אותה פונקציה בקטע נבדלות:
+O|בקבוע
+O|בפולינום ממעלה 1
+O|בכלום — הן שוות
+O|ייתכן בהרבה יותר מקבוע
+A|0
+H|נגזרת ההפרש היא 0.
+S|לפי לגראנז׳ נגזרת מתאפסת בקטע, ולכן ההפרש קבוע.
+
+T|riemann|09|#FF6B6B|האינטגרל המסוים — אינטגרל רימן|סכומי דארבו, אינטגרביליות, תכונות, משפט הממוצע והמשפט היסודי של החדו״א.
+K|def|חלוקה וסכומי דארבו
+B|חלוקה \(P:\ a=x_0<x_1<\dots<x_n=b\), \(M_i=\sup_{[x_{i-1},x_i]}f\), \(m_i=\inf f\). אז \[U(f,P)=\sum M_i\Delta x_i,\qquad L(f,P)=\sum m_i\Delta x_i\]
+D|סכום רימן: \(\sum f(\xi_i)\Delta x_i\) עם \(\xi_i\in[x_{i-1},x_i]\). תמיד \(L(f,P)\le\sum f(\xi_i)\Delta x_i\le U(f,P)\). עידון חלוקה מקטין את \(U\) ומגדיל את \(L\).
+K|thm|קריטריון האינטגרביליות
+B|\(f\) חסומה ב-\([a,b]\) היא אינטגרבילית רימן \(\iff\) לכל \(\eps>0\) קיימת חלוקה \(P\) עם \(U(f,P)-L(f,P)<\eps\).
+D|בשקילות: \(\sup_P L(f,P)=\inf_P U(f,P)\), וערכם המשותף הוא \(\int_a^b f\). זהו כלל הסנדוויץ׳ של האינטגרל.
+K|thm|מחלקות של פונקציות אינטגרביליות
+B|פונקציה רציפה ב-\([a,b]\) — אינטגרבילית; מונוטונית וחסומה — אינטגרבילית; חסומה עם מספר סופי של נקודות אי-רציפות — אינטגרבילית.
+P|<b>רציפה:</b> לפי קנטור היא רציפה במ״ש, ולכן לכל \(\eps>0\) יש \(\delta\) כך שבקטע באורך \(<\delta\) מתקיים \(M_i-m_i<\frac{\eps}{b-a}\). בחלוקה עם צעד קטן מ-\(\delta\): \(U-L<\eps\).<br><b>מונוטונית:</b> בחלוקה אחידה \(M_i-m_i=f(x_i)-f(x_{i-1})\), ולכן \(U-L=\Delta x(f(b)-f(a))\to0\).
+E|פונקציית דיריכלה (1 ברציונליים, 0 באי-רציונליים) אינה אינטגרבילית: בכל קטע \(M_i=1,m_i=0\), לכן \(U=b-a\) ו-\(L=0\) תמיד.
+K|frm|תכונות האינטגרל המסוים
+B|\[\int_a^b(\alpha f+\beta g)=\alpha\int_a^bf+\beta\int_a^bg,\qquad \int_a^b=\int_a^c+\int_c^b\]\[f\le g\Ra\int_a^bf\le\int_a^bg,\qquad \left|\int_a^bf\right|\le\int_a^b|f|\]
+D|סימון: \(\int_a^a f=0\), \(\int_b^a f=-\int_a^b f\). אם \(f\) זוגית: \(\int_{-a}^{a}f=2\int_0^af\); אם אי-זוגית: \(\int_{-a}^af=0\).
+K|thm|משפט הממוצע האינטגרלי
+B|אם \(f\) רציפה ב-\([a,b]\) אז קיים \(c\in[a,b]\) עם \(\int_a^bf(x)dx=f(c)(b-a)\).
+P|נסמן \(m=\min f,\ M=\max f\) (ויירשטראס). אז \(m(b-a)\le\int_a^bf\le M(b-a)\), ולכן \(\mu=\frac{1}{b-a}\int_a^bf\in[m,M]\). לפי ערך הביניים קיים \(c\) עם \(f(c)=\mu\).
+K|thm|המשפט היסודי של החדו״א
+B|<b>חלק א׳:</b> אם \(f\) רציפה ו-\(F(x)=\int_a^x f(t)dt\), אז \(F'(x)=f(x)\).<br><b>חלק ב׳ (ניוטון–לייבניץ):</b> אם \(G\) קדומה של \(f\) רציפה, אז \(\int_a^bf=G(b)-G(a)\).
+P|<b>א׳:</b> \(\frac{F(x+h)-F(x)}{h}=\frac1h\int_x^{x+h}f(t)dt=f(\xi_h)\) לפי משפט הממוצע, עם \(\xi_h\) בין \(x\) ל-\(x+h\). כאשר \(h\to0\) מתקיים \(\xi_h\to x\), ומרציפות \(f(\xi_h)\to f(x)\).<br><b>ב׳:</b> \(G-F\) בעלות אותה נגזרת ולכן \(G=F+C\), ואז \(G(b)-G(a)=F(b)-F(a)=\int_a^bf\).
+D|זהו הגשר בין הדיפרנציאלי לאינטגרלי: גזירה ואינטגרציה הן פעולות הפוכות, והוא מה שהופך חישוב שטחים לחישוב קדומות.
+K|frm|שיטות חישוב באינטגרל מסוים
+B|\[\int_a^b uv'=\bigl[uv\bigr]_a^b-\int_a^bu'v,\qquad \int_a^b f(\varphi(t))\varphi'(t)dt=\int_{\varphi(a)}^{\varphi(b)}f(x)dx\]
+D|בהצבה חובה ש-\(\varphi\) גזירה ורציפה ושהתמונה תישאר בתחום; אפשר גם להחליף גבולות ולחזור ל-\(x\).
+E|\(\int_0^1xe^xdx=[xe^x]_0^1-\int_0^1e^xdx=e-(e-1)=1\); \(\int_0^\pi\sin x\,dx=[-\cos x]_0^\pi=2\).
+K|warn|אינטגרביליות, רציפות וקדומה
+B|פונקציית מדרגה אינטגרבילית אך לא רציפה, ולפי דארבו אין לה קדומה. פונקציה לא חסומה אינה אינטגרבילית רימן — אז עוברים לאינטגרל לא אמיתי.
+Q|mc|1|\(\int_0^1 x^2dx\) שווה ל:
+O|\(\half\)
+O|\(\frac13\)
+O|\(1\)
+O|\(\frac23\)
+A|1
+H|קדומה \(\frac{x^3}3\).
+S|\(\left[\frac{x^3}3\right]_0^1=\frac13\).
+Q|open|2|חשבו \(\int_0^1 xe^x dx\).
+H|אינטגרציה בחלקים עם גבולות.
+S|\([xe^x]_0^1-\int_0^1e^xdx=e-(e-1)=1\).
+Q|mc|2|אם \(F(x)=\int_0^{x^2}\sin t\,dt\) אז \(F'(x)\) שווה ל:
+O|\(\sin(x^2)\)
+O|\(2x\sin(x^2)\)
+O|\(\cos(x^2)\)
+O|\(2x\cos(x^2)\)
+A|1
+H|המשפט היסודי וכלל השרשרת.
+S|\(F'(x)=\sin(x^2)\cdot(x^2)'=2x\sin(x^2)\).
+Q|mc|3|פונקציית דיריכלה ב-\([0,1]\):
+O|אינטגרבילית עם אינטגרל 0
+O|אינטגרבילית עם אינטגרל 1
+O|אינה אינטגרבילית רימן
+O|אינטגרבילית כי היא חסומה
+A|2
+H|חשבו \(U\) ו-\(L\) לכל חלוקה.
+S|בכל תת-קטע יש רציונליים ואי-רציונליים, לכן \(M_i=1,m_i=0\) ולכן \(U=1,L=0\) לכל חלוקה — הקריטריון נכשל.
+Q|mc|2|\(\int_{-1}^{1}x^3\cos x\,dx\) שווה ל:
+O|\(0\)
+O|\(2\int_0^1x^3\cos x\,dx\)
+O|\(\frac14\)
+O|לא ניתן לחישוב
+A|0
+H|בדקו זוגיות.
+S|\(x^3\) אי-זוגית ו-\(\cos x\) זוגית, לכן המכפלה אי-זוגית והאינטגרל בקטע סימטרי הוא 0.
+Q|open|3|הוכיחו את חלק א׳ של המשפט היסודי עבור \(f\) רציפה.
+H|משפט הממוצע האינטגרלי על \([x,x+h]\).
+S|\(\frac{F(x+h)-F(x)}{h}=\frac1h\int_x^{x+h}f=f(\xi_h)\) עם \(\xi_h\) בין \(x\) ל-\(x+h\) (תקף גם ל-\(h<0\)). כאשר \(h\to0\), \(\xi_h\to x\) ומרציפות \(f\) מתקבל \(F'(x)=f(x)\).
+Q|mc|2|לפי משפט הממוצע האינטגרלי, ל-\(f\) רציפה ב-\([a,b]\) קיים \(c\) עם:
+O|\(f(c)=0\)
+O|\(f'(c)=\frac{f(b)-f(a)}{b-a}\)
+O|\(\int_a^bf=f(c)(b-a)\)
+O|\(f(c)=\max f\)
+A|2
+H|זהו הגובה הממוצע.
+S|הערך הממוצע \(\frac1{b-a}\int_a^bf\) נמצא בין המינימום למקסימום, ולפי ערך הביניים מתקבל בנקודה \(c\).
+Q|open|3|חשבו \(\lim_{n\to\infty}\frac1n\sum_{k=1}^{n}\sin\frac{k\pi}{n}\) כסכום רימן.
+H|סכום רימן ימני של \(\sin(\pi x)\) ב-\([0,1]\).
+S|זהו \(\sum f(x_k)\Delta x\) עם \(f(x)=\sin(\pi x)\), \(\Delta x=\frac1n\), \(x_k=\frac kn\). \(f\) רציפה ולכן הגבול הוא \(\int_0^1\sin(\pi x)dx=\left[-\frac{\cos\pi x}{\pi}\right]_0^1=\frac2\pi\).
+
+T|improper|10|#FBBF24|אינטגרלים לא אמיתיים|גבולות אינסופיים ונקודות סינגולריות, מבחן p, השוואה, התכנסות בהחלט ומבחן האינטגרל.
+K|def|אינטגרל לא אמיתי — שני סוגים
+B|\[\int_a^{\infty}f=\lim_{b\to\infty}\int_a^bf,\qquad \int_a^bf\ \ (b\ \text{sing.}):\ \lim_{t\to b^-}\int_a^tf\]
+D|אם הגבול קיים וסופי — האינטגרל מתכנס; אחרת מתבדר. אם יש כמה נקודות בעייתיות (כולל \(-\infty\) ו-\(+\infty\)) — מפצלים ודורשים התכנסות של כל חלק בנפרד.
+K|frm|מבחן ה-p — אבן הבוחן
+B|\(\int_1^{\infty}\frac{dx}{x^p}\) מתכנס \(\iff p>1\); \(\int_0^{1}\frac{dx}{x^p}\) מתכנס \(\iff p<1\).
+P|עבור \(p\ne1\): \(\int_1^b x^{-p}dx=\frac{b^{1-p}-1}{1-p}\), והגבול סופי רק אם \(p>1\). עבור \(p=1\): \(\ln b\to\infty\). בקטע \([0,1]\) החישוב דומה עם \(t\to0^+\) והתנאי מתהפך.
+E|\(\int_1^\infty\frac{dx}{x^2}=1\); \(\int_0^1\frac{dx}{\sqrt x}=2\); \(\int_1^\infty\frac{dx}{x}=\infty\); \(\int_0^1\frac{dx}{x}=\infty\).
+K|thm|מבחן ההשוואה וההשוואה הגבולית
+B|אם \(0\le f\le g\) ו-\(\int_a^\infty g\) מתכנס אז \(\int_a^\infty f\) מתכנס; אם \(\int_a^\infty f\) מתבדר אז גם \(g\). אם \(f,g>0\) ו-\(\lim_{x\to\infty}\frac fg=c\in(0,\infty)\) — שניהם מתכנסים או מתבדרים יחד.
+D|אסטרטגיה: מזהים את ההתנהגות הדומיננטית בקצה הבעייתי ומשווים ל-\(\frac1{x^p}\) באינסוף או ל-\(\frac1{(x-a)^p}\) ליד סינגולריות.
+K|thm|התכנסות בהחלט
+B|אם \(\int_a^{\infty}|f|\) מתכנס אז \(\int_a^{\infty}f\) מתכנס.
+P|נגדיר \(f^\pm=\max(\pm f,0)\le|f|\). לפי ההשוואה שני האינטגרלים מתכנסים, ו-\(f=f^+-f^-\) — הפרש אינטגרלים מתכנסים.
+E|\(\int_1^\infty\frac{\sin x}{x^2}dx\) מתכנס בהחלט כי \(\left|\frac{\sin x}{x^2}\right|\le\frac1{x^2}\).
+K|thm|מבחן האינטגרל — הקשר טור–אינטגרל
+B|אם \(f\) חיובית ויורדת ב-\([1,\infty)\) אז \(\sum_{n=1}^{\infty}f(n)\) מתכנס \(\iff\ \int_1^{\infty}f(x)dx\) מתכנס.
+P|ממונוטוניות \(f(n+1)\le\int_n^{n+1}f(x)dx\le f(n)\). סכימה נותנת \(\sum_{n=2}^{N}f(n)\le\int_1^Nf\le\sum_{n=1}^{N-1}f(n)\), ולכן שני הצדדים חסומים או לא חסומים יחד.
+E|\(\sum\frac1{n\ln n}\) מתבדר כי \(\int_2^\infty\frac{dx}{x\ln x}=\infty\); \(\sum\frac1{n^p}\) מתכנס רק עבור \(p>1\).
+K|frm|אינטגרלים לא אמיתיים מרכזיים
+B|\[\int_0^{\infty}e^{-x}dx=1,\quad \int_0^1\ln x\,dx=-1,\quad \int_0^{\infty}\frac{dx}{1+x^2}=\frac\pi2,\quad \int_0^{\infty}xe^{-x}dx=1\]
+D|\(\int_0^\infty\frac{\sin x}{x}dx=\frac\pi2\) מתכנס בתנאי (מבחן דיריכלה), אך \(\int_0^\infty\left|\frac{\sin x}{x}\right|dx=\infty\).
+E|\(\int_0^1\ln x\,dx=\lim_{t\to0^+}[x\ln x-x]_t^1=-1\).
+K|warn|המלכודת של האינטגרל על כל הישר
+B|\(\int_{-\infty}^{\infty}x\,dx\) <b>מתבדר</b>, למרות שהסימטריה מרמזת 0: נדרשת התכנסות נפרדת של כל חצי. הגבול הסימטרי \(\lim_{R\to\infty}\int_{-R}^{R}\) הוא הערך העיקרי של קושי — מושג אחר.
+K|tip|סדר פעולות בבחינה
+B|1) אתרו את כל הנקודות הבעייתיות. 2) פצלו לאינטגרלים עם בעיה אחת בכל אחד. 3) בכל חלק — השוואה ל-\(p\) המתאים. 4) רק אם כולם מתכנסים — האינטגרל מתכנס ואפשר לחשב.
+Q|mc|1|\(\int_1^{\infty}\frac{dx}{x^3}\) שווה ל:
+O|מתבדר
+O|\(\half\)
+O|\(1\)
+O|\(\frac13\)
+A|1
+H|\(p=3>1\).
+S|\(\left[-\frac{1}{2x^2}\right]_1^\infty=\half\).
+Q|mc|1|\(\int_0^{1}\frac{dx}{x^{1/2}}\):
+O|מתבדר
+O|מתכנס ל-2
+O|מתכנס ל-\(\half\)
+O|מתכנס ל-1
+A|1
+H|ב-0 התנאי הוא \(p<1\).
+S|\([2\sqrt x]_0^1=2\).
+Q|open|2|בדקו התכנסות \(\int_1^{\infty}\frac{x+1}{x^3+2}dx\).
+H|השוואה גבולית ל-\(\frac1{x^2}\).
+S|\(\frac{(x+1)/(x^3+2)}{1/x^2}=\frac{x^3+x^2}{x^3+2}\to1\in(0,\infty)\), ו-\(\int_1^\infty\frac{dx}{x^2}\) מתכנס, לכן גם האינטגרל הנתון מתכנס.
+Q|mc|3|\(\int_0^{\infty}\frac{dx}{1+x^2}\) שווה ל:
+O|\(\pi\)
+O|\(\frac\pi2\)
+O|מתבדר
+O|\(1\)
+A|1
+H|קדומה \(\arctan x\).
+S|\(\lim_{b\to\infty}\arctan b-\arctan0=\frac\pi2\).
+Q|open|2|חשבו \(\int_0^1\ln x\,dx\).
+H|קדומה \(x\ln x-x\), וגבול \(t\ln t\to0\).
+S|\(\int_t^1\ln x\,dx=[x\ln x-x]_t^1=-1-t\ln t+t\). כאשר \(t\to0^+\): \(t\ln t\to0\), ולכן האינטגרל מתכנס ל-\(-1\).
+Q|mc|3|\(\int_{-\infty}^{\infty}x\,dx\):
+O|שווה 0 מטעמי סימטריה
+O|מתבדר
+O|שווה \(\infty\)
+O|מתכנס בתנאי
+A|1
+H|נדרשת התכנסות של כל חצי בנפרד.
+S|\(\int_0^\infty x\,dx=\infty\) מתבדר, לכן האינטגרל כולו מתבדר. הסימטריה נותנת רק את הערך העיקרי של קושי (0).
+Q|mc|2|לפי מבחן האינטגרל, \(\sum_{n=2}^{\infty}\frac{1}{n(\ln n)^2}\):
+O|מתבדר
+O|מתכנס
+O|לא ניתן להכריע
+O|מתכנס רק בתנאי
+A|1
+H|\(\int_2^\infty\frac{dx}{x(\ln x)^2}\), הצבה \(u=\ln x\).
+S|\(\int_{\ln2}^{\infty}\frac{du}{u^2}=\frac1{\ln2}<\infty\), ו-\(f\) חיובית ויורדת, לכן הטור מתכנס.
+Q|open|3|הראו ש-\(\int_1^{\infty}\frac{\sin x}{x^2}dx\) מתכנס בהחלט.
+H|חסמו את \(|\sin x|\) ב-1.
+S|\(\left|\frac{\sin x}{x^2}\right|\le\frac1{x^2}\) לכל \(x\ge1\), ו-\(\int_1^\infty\frac{dx}{x^2}=1\) מתכנס. לפי ההשוואה אינטגרל הערך המוחלט מתכנס, ולכן גם האינטגרל עצמו.
+
+T|app|★|#5AA9FF|נספח נוסחאות מהיר|זהויות טריגונומטריות, טבלת נגזרות ואינטגרלים, גבולות ופיתוחים — הכל בעמוד אחד.
+K|tbl|זהויות טריגונומטריות
+B|<div class="tblwrap"><table class="ft"><tr><th>זהות</th><th>נוסחה</th></tr><tr><td>יסודית</td><td>\(\sin^2x+\cos^2x=1,\quad 1+\tan^2x=\frac1{\cos^2x}\)</td></tr><tr><td>זווית כפולה</td><td>\(\sin2x=2\sin x\cos x,\quad \cos2x=\cos^2x-\sin^2x=1-2\sin^2x\)</td></tr><tr><td>חצי זווית</td><td>\(\sin^2x=\frac{1-\cos2x}2,\quad \cos^2x=\frac{1+\cos2x}2\)</td></tr><tr><td>סכום סינוסים</td><td>\(\sin(a\pm b)=\sin a\cos b\pm\cos a\sin b\)</td></tr><tr><td>סכום קוסינוסים</td><td>\(\cos(a\pm b)=\cos a\cos b\mp\sin a\sin b\)</td></tr><tr><td>מכפלה לסכום</td><td>\(\sin a\cos b=\half[\sin(a+b)+\sin(a-b)]\)</td></tr><tr><td>סכום למכפלה</td><td>\(\sin a+\sin b=2\sin\frac{a+b}2\cos\frac{a-b}2\)</td></tr></table></div>
+K|tbl|טבלת נגזרות
+B|<div class="tblwrap"><table class="ft"><tr><th>\(f\)</th><th>\(f'\)</th><th>\(f\)</th><th>\(f'\)</th></tr><tr><td>\(x^n\)</td><td>\(nx^{n-1}\)</td><td>\(\ln x\)</td><td>\(1/x\)</td></tr><tr><td>\(e^x\)</td><td>\(e^x\)</td><td>\(a^x\)</td><td>\(a^x\ln a\)</td></tr><tr><td>\(\sin x\)</td><td>\(\cos x\)</td><td>\(\cos x\)</td><td>\(-\sin x\)</td></tr><tr><td>\(\tan x\)</td><td>\(1/\cos^2x\)</td><td>\(\cot x\)</td><td>\(-1/\sin^2x\)</td></tr><tr><td>\(\arcsin x\)</td><td>\(1/\sqrt{1-x^2}\)</td><td>\(\arctan x\)</td><td>\(1/(1+x^2)\)</td></tr><tr><td>\(\sqrt x\)</td><td>\(1/(2\sqrt x)\)</td><td>\(u^v\)</td><td>\(u^v\left(v'\ln u+\frac{vu'}{u}\right)\)</td></tr></table></div>
+K|tbl|טבלת אינטגרלים
+B|<div class="tblwrap"><table class="ft"><tr><th>אינטגרנד</th><th>קדומה</th></tr><tr><td>\(x^n\ (n\ne-1)\)</td><td>\(\frac{x^{n+1}}{n+1}+C\)</td></tr><tr><td>\(1/x\)</td><td>\(\ln|x|+C\)</td></tr><tr><td>\(e^{ax}\)</td><td>\(\frac1a e^{ax}+C\)</td></tr><tr><td>\(\frac1{x^2+a^2}\)</td><td>\(\frac1a\arctan\frac xa+C\)</td></tr><tr><td>\(\frac1{\sqrt{a^2-x^2}}\)</td><td>\(\arcsin\frac xa+C\)</td></tr><tr><td>\(\frac1{x^2-a^2}\)</td><td>\(\frac{1}{2a}\ln\left|\frac{x-a}{x+a}\right|+C\)</td></tr><tr><td>\(\ln x\)</td><td>\(x\ln x-x+C\)</td></tr><tr><td>\(\tan x\)</td><td>\(-\ln|\cos x|+C\)</td></tr></table></div>
+K|tbl|גבולות ופיתוחים שימושיים
+B|<div class="tblwrap"><table class="ft"><tr><th>גבול / פיתוח</th><th>ערך</th></tr><tr><td>\(\lim_{x\to0}\frac{\sin x}{x}\)</td><td>\(1\)</td></tr><tr><td>\(\lim_{x\to0}\frac{1-\cos x}{x^2}\)</td><td>\(\half\)</td></tr><tr><td>\(\lim_{x\to0}\frac{e^x-1}{x}\)</td><td>\(1\)</td></tr><tr><td>\(\lim_{x\to0}\frac{\ln(1+x)}{x}\)</td><td>\(1\)</td></tr><tr><td>\(e^x\)</td><td>\(1+x+\frac{x^2}2+\frac{x^3}6+\dots\)</td></tr><tr><td>\(\sin x\)</td><td>\(x-\frac{x^3}6+\frac{x^5}{120}-\dots\)</td></tr><tr><td>\(\cos x\)</td><td>\(1-\frac{x^2}2+\frac{x^4}{24}-\dots\)</td></tr><tr><td>\(\ln(1+x)\)</td><td>\(x-\frac{x^2}2+\frac{x^3}3-\dots\)</td></tr><tr><td>\(1+x^\alpha\)</td><td>\(1+\alpha x+\frac{\alpha(\alpha-1)}2x^2+\dots\)</td></tr></table></div>
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var MACROS={'\\limn':'\\lim_{n\\to\\infty}','\\limx':'\\lim_{x\\to\\infty}','\\eps':'\\varepsilon','\\half':'\\tfrac{1}{2}','\\Ra':'\\Rightarrow','\\R':'\\mathbb{R}','\\N':'\\mathbb{N}','\\Q':'\\mathbb{Q}','\\Z':'\\mathbb{Z}'};
+var KINDS={def:{l:'הגדרה',i:'◆'},thm:{l:'משפט',i:'★'},frm:{l:'נוסחה',i:'∑'},prop:{l:'תכונה',i:'⚙'},tip:{l:'טיפ',i:'✦'},warn:{l:'טעות נפוצה',i:'!'},tbl:{l:'טבלה',i:'▦'}};
+var LVL={1:'בסיסי',2:'בינוני',3:'רמת מבחן'};
+var TAGOK=/^<\/?(?:b|br|i|em|strong|ul|ol|li|p|div|span|table|tr|td|th)(?:\s[^<>]*)?\/?>/i;
+function safe(s){return String(s).replace(/</g,function(m,off,str){return TAGOK.test(str.slice(off,off+90))?'<':'&lt;'})}
+function copyText(txt){
+  try{
+    var ta=document.createElement('textarea');
+    ta.value=txt;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-9999px';
+    document.body.appendChild(ta);ta.select();
+    var ok=document.execCommand('copy');ta.remove();
+    if(ok){toast('הנוסחה הועתקה כ-LaTeX','⧉');return}
+  }catch(e){}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){toast('הנוסחה הועתקה כ-LaTeX','⧉')},function(){toast('ההעתקה נחסמה בדפדפן','!')});
+  }else{toast('העתקה אינה נתמכת כאן','!')}
+}
+function parseCourse(text){
+  var topics=[],tp=null,cur=null,mode=null,field=null;
+  var lines=String(text).split('\n');
+  for(var i=0;i<lines.length;i++){
+    var line=lines[i].trim();
+    if(!line||line.slice(0,2)==='//')continue;
+    var bar=line.indexOf('|');
+    var tag=bar>0?line.slice(0,bar):'';
+    var rest=bar>0?line.slice(bar+1):'';
+    if(tag==='T'){var p=rest.split('|');tp={id:p[0],n:p[1],c:p[2],title:p[3],sub:p[4]||'',blocks:[],quiz:[]};topics.push(tp);cur=null;mode=null;field=null;continue}
+    if(!tp)continue;
+    if(tag==='K'){var q=rest.split('|');cur={k:q[0],t:q.slice(1).join('|'),b:''};tp.blocks.push(cur);mode='b';field='b';continue}
+    if(tag==='Q'){var z=rest.split('|');cur={t:z[0]==='mc'?'mc':'open',l:parseInt(z[1],10)||1,q:z.slice(2).join('|'),o:[],a:0};tp.quiz.push(cur);mode='q';field='q';continue}
+    if(cur&&'B D P E O A H S'.split(' ').indexOf(tag)>=0){
+      if(mode==='b'){
+        if(tag==='B'){cur.b=rest;field='b'}
+        else if(tag==='D'){cur.d=rest;field='d'}
+        else if(tag==='P'){cur.p=rest;field='p'}
+        else if(tag==='E'){cur.e=rest;field='e'}
+      }else{
+        if(tag==='O'){cur.o.push(rest);field='o'}
+        else if(tag==='A'){cur.a=parseInt(rest,10)||0;field=null}
+        else if(tag==='H'){cur.h=rest;field='h'}
+        else if(tag==='S'){cur.s=rest;field='s'}
+      }
+      continue;
+    }
+    if(cur&&field){
+      if(field==='o'){cur.o[cur.o.length-1]+=' '+line}
+      else if(cur[field]!==undefined){cur[field]+=' '+line}
+    }
+  }
+  topics.forEach(function(t){t.blocks.forEach(function(b){['b','d','p','e'].forEach(function(f){if(b[f])b[f]=safe(b[f])})});
+    t.quiz.forEach(function(q){q.q=safe(q.q);q.o=q.o.map(safe);if(q.h)q.h=safe(q.h);if(q.s)q.s=safe(q.s)})});
+  return topics;
+}
+var ALL=parseCourse(($('#course-data')||{}).textContent||'');
+var TOPICS=ALL.filter(function(t){return t.id!=='app'});
+var LS={get:function(k,d){try{var v=localStorage.getItem('calc1_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem('calc1_'+k,JSON.stringify(v))}catch(e){}}};
+var state={
+  done:new Set(LS.get('done',[])),
+  solved:LS.get('solved',{}),
+  marks:new Set(LS.get('marks',[])),
+  hidden:new Set(LS.get('hidden',[])),
+  sumHidden:new Set(LS.get('sumHidden',[])),
+  hideQuiz:!!LS.get('hideQuiz',false),
+  view:'learn',sumFilter:'all',sumProofs:true,query:'',
+  pracTopic:'all',pracLvl:'0',pracStatus:'all'
+};
+function save(){
+  LS.set('done',Array.from(state.done));
+  LS.set('solved',state.solved);
+  LS.set('marks',Array.from(state.marks));
+  LS.set('hidden',Array.from(state.hidden));
+  LS.set('sumHidden',Array.from(state.sumHidden));
+  LS.set('hideQuiz',state.hideQuiz);
+}
+function stripHTML(s){return String(s).replace(/<br\s*\/?>/gi,'\n').replace(/<li>/gi,'• ').replace(/<\/(li|tr|p|div)>/gi,'\n').replace(/<t[dh][^>]*>/gi,' | ').replace(/<[^>]*>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&amp;/g,'&')}
+function expandMacros(s){var out=String(s);Object.keys(MACROS).sort(function(a,b){return b.length-a.length}).forEach(function(k){out=out.split(k).join(MACROS[k])});return out}
+function kindsOf(tp){var c={};tp.blocks.forEach(function(b){c[b.k]=(c[b.k]||0)+1});return c}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function det(label,body,cls){return '<details class="det det-'+cls+'"><summary>'+label+'</summary><div class="det-body">'+body+'</div></details>'}
+function blockCard(tp,b,i){
+  var K=KINDS[b.k]||KINDS.prop,id=tp.id+'-'+i,markable=(b.k==='thm'||b.k==='def'||b.k==='frm');
+  var isHid=state.hidden.has(id);
+  return '<article class="card k-'+b.k+(state.marks.has(id)?' marked':'')+(isHid?' hidden':'')+'" id="b-'+id+'" data-bid="'+id+'">'+
+    '<div class="card-top"><span class="badge">'+K.i+' '+K.l+'</span><div class="card-tools no-print">'+
+    (markable?'<button class="icon-btn star" data-act="mark" data-id="'+id+'" title="הוסף/הסר ממועדפים">★</button>':'')+
+    '<button class="icon-btn hide-btn" data-act="hide-b" data-id="'+id+'" title="הסתר בלוק והעבר ללשונית מוסתרים">👁</button>'+
+    '<button class="icon-btn" data-act="copy" data-id="'+id+'" title="העתקת LaTeX">⧉</button></div></div>'+
+    '<h3 class="card-title">'+b.t+'</h3><div class="card-body">'+b.b+'</div>'+
+    (b.d?det('הרחבה והסבר',b.d,'d'):'')+(b.p?det('הוכחה',b.p,'p'):'')+(b.e?det('דוגמה פתורה',b.e,'e'):'')+'</article>';
+}
+function solvedBtnHTML(key,ok){
+  return '<button type="button" class="q-solved-btn'+(ok?' on':'')+'" data-act="toggle-solved" data-key="'+key+'" title="סמן כתרגיל פתור / לא פתור">'+(ok?'✓ תרגיל פתור':'○ סמן כפתור')+'</button>';
+}
+function quizHTML(tp){
+  if(!tp.quiz.length)return '';
+  var solved=tp.quiz.filter(function(_,i){return state.solved[tp.id+':'+i]}).length;
+  var items=tp.quiz.map(function(q,i){
+    var key=tp.id+':'+i,ok=!!state.solved[key];
+    var opts=q.t==='mc'?'<div class="opts">'+q.o.map(function(o,j){
+      return '<button class="opt" data-act="opt" data-t="'+tp.id+'" data-q="'+i+'" data-o="'+j+'"><span class="ol">'+('אבגד'[j]||(j+1))+'</span><span>'+o+'</span></button>'}).join('')+'</div><div class="q-feed hidden"></div>':'';
+    return '<div class="q-item'+(ok?' is-solved':'')+'" data-l="'+q.l+'" data-key="'+key+'"><div class="q-top"><span class="q-n">שאלה '+(i+1)+'</span>'+
+      '<span class="tag-l l'+q.l+'">'+LVL[q.l]+'</span><span class="chip">'+(q.t==='mc'?'אמריקאית':'פתוחה')+'</span>'+
+      solvedBtnHTML(key,ok)+'</div><div class="q-text">'+q.q+'</div>'+opts+
+      '<div class="q-tools">'+(q.h?det('רמז',q.h,'h'):'')+(q.s?det('פתרון מלא',q.s,'s'):'')+'</div></div>';
+  }).join('');
+  return '<div class="quiz" id="quiz-'+tp.id+'"><div class="quiz-head"><h3>תרגול · '+tp.quiz.length+' שאלות מדורגות</h3>'+
+    '<span class="chip ok" data-count="'+tp.id+'">נפתרו '+solved+'/'+tp.quiz.length+'</span><div class="lvls">'+
+    '<button class="lvl on" data-act="lvl" data-t="'+tp.id+'" data-l="0">הכול</button>'+
+    '<button class="lvl" data-act="lvl" data-t="'+tp.id+'" data-l="1">בסיסי</button>'+
+    '<button class="lvl" data-act="lvl" data-t="'+tp.id+'" data-l="2">בינוני</button>'+
+    '<button class="lvl" data-act="lvl" data-t="'+tp.id+'" data-l="3">רמת מבחן</button></div>'+
+    '<button class="btn sm" data-act="qreset" data-t="'+tp.id+'">↺ איפוס תרגול</button></div>'+items+'</div>';
+}
+function topicHTML(tp){
+  var c=kindsOf(tp),done=state.done.has(tp.id);
+  return '<section class="topic" id="t-'+tp.id+'" style="--c:'+tp.c+'"><div class="thead"><div class="thead-bg"></div><div class="thead-top">'+
+    '<span class="tnum">'+tp.n+'</span><h2>'+tp.title+'</h2><span class="chip">'+(c.thm||0)+' משפטים</span>'+
+    '<span class="chip">'+(c.def||0)+' הגדרות</span><span class="chip">'+tp.quiz.length+' תרגילים</span></div><p>'+tp.sub+'</p>'+
+    '<div class="tactions no-print"><button class="btn sm '+(done?'primary':'')+'" data-act="done" data-t="'+tp.id+'">'+(done?'✓ נלמד':'סמן כנלמד')+'</button>'+
+    '<button class="btn sm" data-act="print-t" data-t="'+tp.id+'">🖨 הדפס יחידה ל‑PDF</button>'+
+    '<button class="btn sm" data-act="texpand" data-t="'+tp.id+'">פתח הכול ביחידה</button>'+
+    (tp.quiz.length?'<button class="btn sm to-quiz-btn" data-act="go" data-target="quiz-'+tp.id+'">→ לתרגול</button>':'')+
+    '</div></div><div class="blocks">'+tp.blocks.map(function(b,i){return blockCard(tp,b,i)}).join('')+'</div>'+quizHTML(tp)+'</section>';
+}
+function buildStatic(){
+  $('#topicList').innerHTML=TOPICS.map(topicHTML).join('');
+  var app=ALL.filter(function(t){return t.id==='app'})[0];
+  if(app)$('#appendix').innerHTML=topicHTML(app);
+  $('#mapGrid').innerHTML=TOPICS.map(function(tp){var c=kindsOf(tp);
+    return '<button class="mcard" style="--c:'+tp.c+'" data-act="go" data-target="t-'+tp.id+'">'+
+    '<span class="mdone'+(state.done.has(tp.id)?' on':'')+'" data-act="done" data-t="'+tp.id+'" role="button" title="סמן כנלמד">✓</span>'+
+    '<span class="num">'+tp.n+'</span><h3>'+tp.title+'</h3><p>'+tp.sub+'</p>'+
+    '<div class="mmeta"><span>★ '+(c.thm||0)+'</span><span>◆ '+(c.def||0)+'</span><span>∑ '+(c.frm||0)+'</span><span>✎ '+tp.quiz.length+'</span></div>'+
+    '<div class="mbar"><i data-bar="'+tp.id+'"></i></div></button>'}).join('');
+  $('#tocList').innerHTML=ALL.map(function(tp){
+    return '<button class="toc-link'+(state.done.has(tp.id)?' done':'')+'" style="--c:'+tp.c+'" data-act="go" data-target="t-'+tp.id+'">'+
+    '<i></i><span>'+(tp.n==='★'?'נספח נוסחאות':tp.n+'. '+tp.title)+'</span><em data-toc="'+tp.id+'"></em></button>'}).join('');
+  var tOpts='<option value="all">כל הנושאים</option>'+TOPICS.map(function(tp){return '<option value="'+tp.id+'">'+tp.n+'. '+tp.title+'</option>'}).join('');
+  $('#pracTopic').innerHTML=tOpts;
+  var nb=0,nt=0,nq=0;ALL.forEach(function(t){nb+=t.blocks.length;nt+=(kindsOf(t).thm||0);nq+=t.quiz.length});
+  $('#stats').innerHTML=[[String(TOPICS.length),'נושאי סילבוס'],[String(nt),'משפטים + הוכחות'],[String(nb),'כרטיסי לימוד'],[String(nq),'תרגילים מדורגים'],['3','סימולציות חיות']]
+    .map(function(s){return '<div class="stat"><b>'+s[0]+'</b><small>'+s[1]+'</small></div>'}).join('');
+  $('#glyphs').innerHTML=['∫','Σ','lim','ε','δ','∞','π','∂','√','dx'].map(function(g,i){
+    return '<span style="top:'+(8+((i*37)%80))+'%;'+(i%2?'left':'right')+':'+(4+((i*23)%42))+'%;animation-delay:'+(i*1.3)+'s">'+g+'</span>'}).join('');
+}
+function mathify(el){
+  if(!window.renderMathInElement||!el)return;
+  try{window.renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],macros:MACROS,throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option','input']})}catch(e){}
+}
+function syncQuizToggle(){
+  document.body.classList.toggle('hide-quiz',state.hideQuiz);
+  var t1=$('#toggleQuizToc'),t2=$('#toggleQuizMap');
+  if(t1)t1.textContent=state.hideQuiz?'👁 הצג תרגילים':'👁 הסתר תרגילים';
+  if(t2)t2.textContent=state.hideQuiz?'הצג תרגילים בדף הראשי':'הסתר תרגילים מהדף הראשי';
+}
+function syncBadges(){
+  var hb=$('#hiddenBadge');if(hb)hb.textContent=String(state.hidden.size);
+  var fb=$('#favBadge');if(fb)fb.textContent=String(state.marks.size);
+}
+function syncSolvedUI(key,isSolved){
+  $$('.q-item[data-key="'+key+'"]').forEach(function(item){
+    item.classList.toggle('is-solved',isSolved);
+    var btn=$('.q-solved-btn',item);
+    if(btn){btn.classList.toggle('on',isSolved);btn.textContent=isSolved?'✓ תרגיל פתור':'○ סמן כפתור'}
+  });
+}
+function refreshProgress(){
+  var dn=TOPICS.filter(function(t){return state.done.has(t.id)}).length,total=Math.max(1,TOPICS.length);
+  var arc=$('#ringArc');if(arc)arc.setAttribute('stroke-dashoffset',String(97.4*(1-dn/total)));
+  var rt=$('#ringTxt');if(rt)rt.textContent=Math.round(dn/total*100)+'%';
+  TOPICS.forEach(function(tp){
+    var solved=tp.quiz.filter(function(_,i){return state.solved[tp.id+':'+i]}).length;
+    var frac=tp.quiz.length?(solved/tp.quiz.length*0.7+(state.done.has(tp.id)?0.3:0)):(state.done.has(tp.id)?1:0);
+    var bar=$('[data-bar="'+tp.id+'"]');if(bar)bar.style.width=Math.round(frac*100)+'%';
+    var tl=$('[data-toc="'+tp.id+'"]');if(tl)tl.textContent=solved+'/'+tp.quiz.length;
+    var cnt=$('[data-count="'+tp.id+'"]');if(cnt)cnt.textContent='נפתרו '+solved+'/'+tp.quiz.length;
+    var mc=$('.mcard[data-target="t-'+tp.id+'"] .mdone');if(mc)mc.classList.toggle('on',state.done.has(tp.id));
+    var lk=$('.toc-link[data-target="t-'+tp.id+'"]');if(lk)lk.classList.toggle('done',state.done.has(tp.id));
+    var db=$('#t-'+tp.id+' [data-act="done"]');if(db){var d=state.done.has(tp.id);db.classList.toggle('primary',d);db.textContent=d?'✓ נלמד':'סמן כנלמד'}
+  });
+  syncBadges();
+}
+function toast(msg,icon,action){
+  var el=document.createElement('div');el.className='toast';
+  el.innerHTML='<span class="ti">'+(icon||'✦')+'</span><span>'+msg+'</span>';
+  if(action){var b=document.createElement('button');b.textContent=action.label;b.onclick=function(){action.fn();el.remove()};el.appendChild(b)}
+  $('#toasts').appendChild(el);
+  setTimeout(function(){el.style.transition='opacity .4s,transform .4s';el.style.opacity='0';el.style.transform='translateX(-20px)';setTimeout(function(){el.remove()},420)},action?7000:3200);
+}
+// === רנדור לשונית מועדפים ===
+function renderFavorites(){
+  var list=$('#favList');if(!list)return;
+  var q=state.query.trim().toLowerCase(),html='';
+  ALL.forEach(function(tp){
+    tp.blocks.forEach(function(b,i){
+      var id=tp.id+'-'+i;
+      if(!state.marks.has(id))return;
+      if(q&&(b.t+' '+stripHTML(b.b)+' '+stripHTML(b.p||'')+' '+tp.title).toLowerCase().indexOf(q)<0)return;
+      var K=KINDS[b.k]||KINDS.prop;
+      html+='<article class="card k-'+b.k+' marked" data-bid="'+id+'" style="margin-bottom:14px">'+
+        '<div class="card-top"><span class="badge">'+K.i+' '+K.l+'</span><span class="chip">'+tp.n+'. '+tp.title+'</span>'+
+        '<div class="card-tools no-print">'+
+        '<button class="btn sm" data-act="go" data-target="b-'+id+'">ליחידה →</button>'+
+        '<button class="icon-btn star" data-act="mark" data-id="'+id+'" title="הסר מהמועדפים">★</button>'+
+        '<button class="icon-btn" data-act="copy" data-id="'+id+'" title="העתקת LaTeX">⧉</button></div></div>'+
+        '<h3 class="card-title">'+b.t+'</h3><div class="card-body">'+b.b+'</div>'+
+        (b.d?det('הרחבה והסבר',b.d,'d'):'')+(b.p?det('הוכחה',b.p,'p'):'')+(b.e?det('דוגמה פתורה',b.e,'e'):'')+'</article>';
+    });
+  });
+  list.innerHTML=html||'<div class="empty">אין כרגע פריטים במועדפים.<br>לחצו על הכוכבית (★) בפינת כל הגדרה, משפט או נוסחה כדי לשמור אותם כאן.</div>';
+  mathify(list);
+}
+// === רנדור לשונית בלוקים מוסתרים ===
+function renderHidden(){
+  var list=$('#hiddenList');if(!list)return;
+  if(!state.hidden.size){
+    list.innerHTML='<div class="empty">אין כרגע בלוקים מוסתרים.<br>תוכלו להסתיר כל כרטיס לימוד בלחיצה על כפתור העין (👁) בפינה שלו.</div>';
+    return;
+  }
+  var html='';
+  ALL.forEach(function(tp){
+    tp.blocks.forEach(function(b,i){
+      var id=tp.id+'-'+i;
+      if(!state.hidden.has(id))return;
+      var K=KINDS[b.k]||KINDS.prop;
+      html+='<article class="card k-'+b.k+'" style="margin-bottom:14px">'+
+        '<div class="card-top"><span class="badge">'+K.i+' '+K.l+'</span><span class="chip">'+tp.n+'. '+tp.title+'</span>'+
+        '<div class="card-tools"><button class="btn sm primary" data-act="unhide-b" data-id="'+id+'">↺ החזר לדף הראשי</button></div></div>'+
+        '<h3 class="card-title">'+b.t+'</h3><div class="card-body">'+b.b+'</div>'+
+        (b.d?det('הרחבה והסבר',b.d,'d'):'')+(b.p?det('הוכחה',b.p,'p'):'')+(b.e?det('דוגמה פתורה',b.e,'e'):'')+'</article>';
+    });
+  });
+  list.innerHTML=html;
+  mathify(list);
+}
+// === רנדור לשונית תרגול נפרדת ===
+function getPracticePool(){
+  var items=[];
+  TOPICS.forEach(function(tp){
+    tp.quiz.forEach(function(q,i){
+      items.push({tid:tp.id,tnum:tp.n,ttitle:tp.title,qi:i,q:q,key:tp.id+':'+i});
+    });
+  });
+  var tf=state.pracTopic,lf=state.pracLvl,sf=state.pracStatus,srch=state.query.trim().toLowerCase();
+  return items.filter(function(it){
+    var ok=!!state.solved[it.key];
+    if(tf!=='all'&&it.tid!==tf)return false;
+    if(lf!=='0'&&String(it.q.l)!==lf)return false;
+    if(sf==='solved'&&!ok)return false;
+    if(sf==='unsolved'&&ok)return false;
+    if(srch&&(it.q.q+' '+(it.q.h||'')+' '+(it.q.s||'')+' '+it.ttitle).toLowerCase().indexOf(srch)<0)return false;
+    return true;
+  });
+}
+function renderPractice(){
+  var list=$('#pracList');if(!list)return;
+  var pool=getPracticePool();
+  var solvedInPool=pool.filter(function(it){return !!state.solved[it.key]}).length;
+  $('#pracCount').textContent=pool.length+' תרגילים · נפתרו '+solvedInPool;
+  if(!pool.length){
+    list.innerHTML='<div class="empty">לא נמצאו תרגילים תואמים לסינון הנוכחי.</div>';return;
+  }
+  list.innerHTML=pool.map(function(it,idx){
+    var q=it.q,ok=!!state.solved[it.key];
+    var opts=q.t==='mc'?'<div class="opts">'+q.o.map(function(o,j){
+      return '<button class="opt" data-act="opt" data-t="'+it.tid+'" data-q="'+it.qi+'" data-o="'+j+'"><span class="ol">'+('אבגד'[j]||(j+1))+'</span><span>'+o+'</span></button>'}).join('')+'</div><div class="q-feed hidden"></div>':'';
+    return '<div class="q-item practice-card'+(ok?' is-solved':'')+'" id="pq-'+idx+'" data-key="'+it.key+'">'+
+      '<div class="q-top"><span class="q-n">תרגיל '+(idx+1)+'</span><span class="chip">'+it.tnum+'. '+it.ttitle+'</span>'+
+      '<span class="tag-l l'+q.l+'">'+LVL[q.l]+'</span>'+
+      solvedBtnHTML(it.key,ok)+'</div>'+
+      '<div class="q-text">'+q.q+'</div>'+opts+
+      '<div class="q-tools">'+(q.h?det('רמז',q.h,'h'):'')+(q.s?det('פתרון מלא',q.s,'s'):'')+'</div></div>';
+  }).join('');
+  mathify(list);
+}
+function findTopic(id){return ALL.filter(function(t){return t.id===id})[0]}
+// הדפסה ישירה ואמינה ל-PDF (כולל חיווי ברור אם סביבת התצוגה חוסמת window.print)
+function printScope(el,mode){
+  var opened=$$('details',el||document).filter(function(d){return !d.open});
+  opened.forEach(function(d){d.open=true});
+  if(mode==='sum')document.body.classList.add('print-sum');
+  var restored=false;
+  var restore=function(){
+    if(restored)return;restored=true;
+    opened.forEach(function(d){d.open=false});
+    document.body.classList.remove('print-one','print-sum');
+    $$('.print-target').forEach(function(s){s.classList.remove('print-target')});
+    window.removeEventListener('afterprint',restore);
+  };
+  window.addEventListener('afterprint',restore);
+  setTimeout(function(){
+    try{
+      window.focus();
+      window.print();
+    }catch(e){
+      toast('הדפדפן חסם את חלון ההדפסה — לחצו Ctrl+P (או ⌘+P במק) כדי לשמור כ‑PDF','🖨');
+    }
+    setTimeout(restore,2500);
+  },60);
+  toast('פותח תצוגת הדפסה ל‑PDF (אם לא נפתח, לחצו Ctrl+P)','🖨');
+}
+function renderSummary(){
+  var f=state.sumFilter,q=state.query.trim().toLowerCase(),count=0,hidCount=0;
+  var html=ALL.map(function(tp){
+    var items=tp.blocks.map(function(b,i){return {b:b,id:tp.id+'-'+i}}).filter(function(o){
+      var k=o.b.k;
+      if(f==='mark'&&!state.marks.has(o.id))return false;
+      if(f==='thm'&&k!=='thm')return false;
+      if(f==='def'&&k!=='def')return false;
+      if(f==='frm'&&k!=='frm'&&k!=='tbl')return false;
+      if(f==='all'&&['thm','def','frm','tbl','prop'].indexOf(k)<0)return false;
+      if(q&&(o.b.t+' '+stripHTML(o.b.b)+' '+stripHTML(o.b.p||'')).toLowerCase().indexOf(q)<0)return false;
+      if(state.sumHidden.has(o.id)){hidCount++;return false}
+      return true;
+    });
+    if(!items.length)return '';
+    count+=items.length;
+    return '<div class="sum-group" style="--c:'+tp.c+'"><h3><i></i>'+(tp.n==='★'?'נספח':tp.n+'. ')+tp.title+
+      '<button class="btn sm no-print" data-act="go" data-target="t-'+tp.id+'">ליחידה המלאה →</button></h3><div class="sum-grid">'+
+      items.map(function(o){var K=KINDS[o.b.k]||KINDS.prop,b=o.b;
+        return '<article class="card k-'+b.k+(state.marks.has(o.id)?' marked':'')+'" data-bid="'+o.id+'"><div class="card-top">'+
+        '<span class="badge">'+K.i+' '+K.l+'</span><div class="card-tools no-print">'+
+        '<button class="icon-btn star" data-act="mark" data-id="'+o.id+'" title="מועדף">★</button>'+
+        '<button class="icon-btn hide-btn" data-act="sum-hide" data-id="'+o.id+'" title="הסתר בלוק מדף הסיכום ומההדפסה ל‑PDF">👁</button>'+
+        '</div></div>'+
+        '<h3 class="card-title">'+b.t+'</h3><div class="card-body">'+b.b+'</div>'+
+        (b.p?(state.sumProofs?'<div class="proof-inline"><b>הוכחה.</b> '+b.p+'</div>':det('הוכחה',b.p,'p')):'')+'</article>'}).join('')+
+      '</div></div>';
+  }).join('');
+  $('#sumBody').innerHTML=html||'<div class="empty">לא נמצאו פריטים מתאימים (או שכולם מוסתרים). נסו סינון אחר או לחצו "↺ הצג הכול".</div>';
+  $('#sumCount').textContent=count+' פריטים'+(hidCount?' · '+hidCount+' מוסתרים':'');
+  var ub=$('#sumUnhideBtn');if(ub){ub.textContent='↺ הצג הכול'+(hidCount?' ('+hidCount+')':'');ub.disabled=!hidCount;ub.style.opacity=hidCount?'1':'.5'}
+  mathify($('#sumBody'));
+}
+function setView(v){
+  state.view=v;
+  $('#learn').hidden=(v!=='learn');
+  $('#summary').hidden=(v!=='summary');
+  $('#practiceView').hidden=(v!=='practice');
+  $('#favoritesView').hidden=(v!=='favorites');
+  $('#hiddenView').hidden=(v!=='hidden');
+  $$('.nav-link').forEach(function(b){b.classList.toggle('on',b.dataset.view===v)});
+  if(v==='summary'){renderSummary();window.scrollTo({top:0,behavior:'smooth'})}
+  else if(v==='practice'){renderPractice();window.scrollTo({top:0,behavior:'smooth'})}
+  else if(v==='favorites'){renderFavorites();window.scrollTo({top:0,behavior:'smooth'})}
+  else if(v==='hidden'){renderHidden();window.scrollTo({top:0,behavior:'smooth'})}
+  document.body.classList.remove('menu-open');
+}
+function goTo(id){
+  if(state.view!=='learn')setView('learn');
+  var el=document.getElementById(id);if(!el)return;
+  requestAnimationFrame(function(){el.scrollIntoView({behavior:'smooth',block:'start'});
+    if(el.classList.contains('card')){el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}});
+  document.body.classList.remove('menu-open');
+}
+var searchIdx=[];
+function buildIndex(){searchIdx=$$('.topic').map(function(sec){return {sec:sec,cards:$$('.card, .q-item',sec).map(function(el){return {el:el,txt:(el.textContent||'').toLowerCase()}})}})}
+function applySearch(){
+  var q=state.query.trim().toLowerCase();
+  if(state.view==='summary'){renderSummary();return}
+  if(state.view==='practice'){renderPractice();return}
+  if(state.view==='favorites'){renderFavorites();return}
+  if(state.view==='hidden'){renderHidden();return}
+  var hits=0;
+  searchIdx.forEach(function(s){var n=0;
+    s.cards.forEach(function(c){
+      var isHid=c.el.dataset.bid&&state.hidden.has(c.el.dataset.bid);
+      var m=!isHid&&(!q||c.txt.indexOf(q)>=0);
+      c.el.classList.toggle('hidden',!m);
+      if(m&&q)n++;
+    });
+    s.sec.classList.toggle('hidden',!!q&&n===0);hits+=n});
+  var bar=$('#resbar');
+  if(q){if(!bar){bar=document.createElement('div');bar.id='resbar';bar.className='resbar';document.body.appendChild(bar)}
+    bar.innerHTML='<span>נמצאו '+hits+' תוצאות עבור "'+esc(state.query)+'"</span><button data-act="clearq">ניקוי חיפוש</button>';
+  }else if(bar)bar.remove();
+}
+function onScroll(){
+  var h=document.documentElement,p=h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight);
+  $('#scrollFill').style.width=(p*100)+'%';
+  var cur=null,y=window.scrollY+130;
+  $$('.topic').forEach(function(s){if(s.offsetTop<=y)cur=s.id});
+  $$('.toc-link').forEach(function(b){b.classList.toggle('on',b.dataset.target===cur)});
+  var nav=null;['hero','map','topics','lab','appendix'].forEach(function(id){var s=document.getElementById(id);if(s&&s.offsetTop<=y)nav=id});
+  if(state.view==='learn')$$('.nav-link[data-target]').forEach(function(b){b.classList.toggle('on',b.dataset.target===nav)});
+}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-act]');if(!t)return;
+  var act=t.dataset.act;
+  if(act==='go'){e.preventDefault();goTo(t.dataset.target);return}
+  if(act==='burger'){document.body.classList.toggle('menu-open');return}
+  if(act==='view'){setView(t.dataset.view);return}
+  if(act==='theme'){var cur=document.body.dataset.theme==='dark'?'light':'dark';document.body.dataset.theme=cur;
+    $('#themeBtn').textContent=cur==='dark'?'🌙':'☀';LS.set('theme',cur);PAL=readPalette();
+    LABS.forEach(function(L){L.dirty=true});if(window.__hero)window.__hero.dirty=true;return}
+  if(act==='font'){var cs=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs'))||1;
+    var nx=Math.min(1.35,Math.max(0.85,cs+(+t.dataset.d)*0.07));
+    document.documentElement.style.setProperty('--fs',nx.toFixed(2));LS.set('fs',nx);
+    LABS.forEach(function(L){L.resize();L.dirty=true});if(window.__hero)window.__hero.resize();return}
+  if(act==='done'){e.stopPropagation();var id=t.dataset.t,was=state.done.has(id);
+    if(was)state.done.delete(id);else state.done.add(id);save();refreshProgress();
+    toast(was?'הסימון הוסר':'הנושא סומן כנלמד ✓',was?'↺':'✓');return}
+  if(act==='mark'){var mid=t.dataset.id,mwas=state.marks.has(mid);
+    if(mwas)state.marks.delete(mid);else state.marks.add(mid);save();
+    $$('[data-bid="'+mid+'"]').forEach(function(el){el.classList.toggle('marked',!mwas)});
+    syncBadges();
+    toast(mwas?'הוסר מהמועדפים':'נוסף למועדפים ★','★');
+    if(state.view==='summary'&&state.sumFilter==='mark')renderSummary();
+    if(state.view==='favorites')renderFavorites();return}
+  if(act==='hide-b'){var hid=t.dataset.id;state.hidden.add(hid);save();
+    var hel=$('#b-'+hid);if(hel)hel.classList.add('hidden');
+    syncBadges();
+    toast('הבלוק הועבר ללשונית "מוסתרים"','👁',{label:'בטל',fn:function(){
+      state.hidden.delete(hid);save();var el2=$('#b-'+hid);if(el2)el2.classList.remove('hidden');syncBadges();toast('הבלוק הוחזר','✓')
+    }});return}
+  if(act==='unhide-b'){var uid=t.dataset.id;state.hidden.delete(uid);save();
+    var uel=$('#b-'+uid);if(uel)uel.classList.remove('hidden');
+    syncBadges();renderHidden();toast('הבלוק הוחזר לדף הראשי','✓');return}
+  if(act==='unhide-all'){state.hidden.clear();save();
+    $$('[data-bid]').forEach(function(el){el.classList.remove('hidden')});
+    syncBadges();renderHidden();toast('כל הבלוקים הוחזרו לדף הראשי','↺');return}
+  if(act==='sum-hide'){var shid=t.dataset.id;state.sumHidden.add(shid);save();renderSummary();
+    toast('הבלוק הוסתר מדף הסיכום ומההדפסה ל‑PDF','👁',{label:'בטל',fn:function(){
+      state.sumHidden.delete(shid);save();renderSummary();toast('הבלוק הוחזר לדף הסיכום','✓')
+    }});return}
+  if(act==='sum-unhide-all'){state.sumHidden.clear();save();renderSummary();
+    toast('כל הבלוקים הוחזרו לדף הסיכום','↺');return}
+  if(act==='toggle-quiz'){state.hideQuiz=!state.hideQuiz;save();syncQuizToggle();
+    toast(state.hideQuiz?'התרגילים הוסתרו מהדף הראשי — ניתן לתרגל בלשונית "תרגול"':'התרגילים מוצגים כעת בדף הראשי','✎');return}
+  if(act==='toggle-solved'){var sk=t.dataset.key,swas=!!state.solved[sk];
+    if(swas)delete state.solved[sk];else state.solved[sk]=true;
+    save();syncSolvedUI(sk,!swas);refreshProgress();
+    if(state.view==='practice'&&state.pracStatus!=='all')renderPractice();
+    toast(swas?'סומן כלא פתור':'סומן כתרגיל פתור ✓',swas?'↺':'✓');return}
+  if(act==='rand-q'){
+    var pool=getPracticePool();
+    if(!pool.length){toast('אין תרגילים בסינון זה','!');return}
+    var unsolved=[];
+    pool.forEach(function(it,idx){if(!state.solved[it.key])unsolved.push(idx)});
+    var ridx,msg;
+    if(unsolved.length){
+      ridx=unsolved[Math.floor(Math.random()*unsolved.length)];
+      msg='נבחר תרגיל רנדומלי שעוד לא פתרת #'+(ridx+1);
+    }else{
+      ridx=Math.floor(Math.random()*pool.length);
+      msg='כל התרגילים בסינון כבר פתורים! נבחר תרגיל #'+(ridx+1);
+    }
+    var rel=$('#pq-'+ridx);
+    if(rel){rel.scrollIntoView({behavior:'smooth',block:'center'});rel.classList.remove('flash');void rel.offsetWidth;rel.classList.add('flash')}
+    toast(msg,'🎲');return}
+  if(act==='copy'){var cid=t.dataset.id,parts=cid.split('-'),tp=findTopic(parts[0]),b=tp&&tp.blocks[+parts[1]];
+    if(!b)return;copyText(expandMacros(stripHTML(b.b)).trim());return}
+  if(act==='print-t'){var d3=findTopic(t.dataset.t);if(state.view!=='learn')setView('learn');
+    document.body.classList.add('print-one');$('#t-'+d3.id).classList.add('print-target');printScope($('#t-'+d3.id));return}
+  if(act==='print-all'){printScope(document);return}
+  if(act==='print-sum'){printScope($('#summary'),'sum');return}
+  if(act==='sfilter'){state.sumFilter=t.dataset.f;$$('#sumFilters .lvl').forEach(function(b){b.classList.toggle('on',b===t)});renderSummary();return}
+  if(act==='sproofs'){state.sumProofs=!state.sumProofs;t.classList.toggle('on',state.sumProofs);renderSummary();return}
+  if(act==='expand-all'){$$('details.det').forEach(function(d){d.open=true});toast('כל ההרחבות, ההוכחות והפתרונות נפתחו','▾');return}
+  if(act==='collapse-all'){$$('details.det').forEach(function(d){d.open=false});toast('הכול כווץ','▸');return}
+  if(act==='texpand'){var sec=$('#t-'+t.dataset.t),ds=$$('details.det',sec),any=ds.some(function(d){return !d.open});
+    ds.forEach(function(d){d.open=any});t.textContent=any?'כווץ הכול ביחידה':'פתח הכול ביחידה';return}
+  if(act==='lvl'){var lv=t.dataset.l,wrap=$('#quiz-'+t.dataset.t);
+    $$('.lvl',wrap).forEach(function(b){b.classList.toggle('on',b===t)});
+    $$('.q-item',wrap).forEach(function(q){q.classList.toggle('hidden',lv!=='0'&&q.dataset.l!==lv)});return}
+  if(act==='opt'){var ot=findTopic(t.dataset.t),qi=+t.dataset.q,oi=+t.dataset.o,qq=ot.quiz[qi],okey=ot.id+':'+qi;
+    var item=t.closest('.q-item'),feed=$('.q-feed',item);
+    $$('.opt',item).forEach(function(o){o.classList.remove('good','bad')});
+    var correct=oi===qq.a;t.classList.add(correct?'good':'bad');
+    if(!correct)$$('.opt',item)[qq.a].classList.add('good');
+    feed.className='q-feed '+(correct?'ok':'no');
+    feed.innerHTML=correct?'✓ נכון! פתחו את "פתרון מלא" לנימוק המלא.':'✗ לא נכון — התשובה הנכונה מסומנת בירוק. היעזרו ברמז ונסו שוב.';
+    if(correct){state.solved[okey]=true;save();syncSolvedUI(okey,true);refreshProgress()}
+    return}
+  if(act==='qreset'){var rid=t.dataset.t,snap=JSON.parse(JSON.stringify(state.solved));
+    Object.keys(state.solved).forEach(function(k){if(k.indexOf(rid+':')===0){delete state.solved[k];syncSolvedUI(k,false)}});
+    save();refreshProgress();var rw=$('#quiz-'+rid);
+    $$('.opt',rw).forEach(function(o){o.classList.remove('good','bad')});
+    $$('.q-feed',rw).forEach(function(f){f.className='q-feed hidden'});
+    toast('התרגול אופס','↺',{label:'בטל',fn:function(){state.solved=snap;save();refreshProgress();
+      Object.keys(snap).forEach(function(k){if(k.indexOf(rid+':')===0)syncSolvedUI(k,true)});
+      toast('האיפוס בוטל','✓')}});return}
+  if(act==='reset'){var sp2={done:Array.from(state.done),solved:JSON.parse(JSON.stringify(state.solved)),marks:Array.from(state.marks)};
+    Object.keys(state.solved).forEach(function(k){syncSolvedUI(k,false)});
+    state.done.clear();state.solved={};state.marks.clear();save();refreshProgress();
+    $$('.marked').forEach(function(el){el.classList.remove('marked')});
+    $$('.opt').forEach(function(o){o.classList.remove('good','bad')});
+    $$('.q-feed').forEach(function(f){f.className='q-feed hidden'});
+    if(state.view==='summary')renderSummary();
+    if(state.view==='favorites')renderFavorites();
+    toast('כל ההתקדמות אופסה','↺',{label:'בטל',fn:function(){
+      state.done=new Set(sp2.done);state.solved=sp2.solved;state.marks=new Set(sp2.marks);save();refreshProgress();
+      state.marks.forEach(function(id){$$('[data-bid="'+id+'"]').forEach(function(el){el.classList.add('marked')})});
+      Object.keys(sp2.solved).forEach(function(k){syncSolvedUI(k,true)});
+      if(state.view==='summary')renderSummary();if(state.view==='favorites')renderFavorites();
+      toast('ההתקדמות שוחזרה','✓')}});return}
+  if(act==='clearq'){$('#q').value='';state.query='';applySearch();return}
+});
+var qT=null;
+$('#q').addEventListener('input',function(e){clearTimeout(qT);var v=e.target.value;qT=setTimeout(function(){state.query=v;applySearch()},140)});
+$('#qclear').addEventListener('click',function(){$('#q').value='';state.query='';applySearch();$('#q').focus()});
+$('#pracTopic').addEventListener('change',function(e){state.pracTopic=e.target.value;renderPractice()});
+$('#pracLvl').addEventListener('change',function(e){state.pracLvl=e.target.value;renderPractice()});
+$('#pracStatus').addEventListener('change',function(e){state.pracStatus=e.target.value;renderPractice()});
+document.addEventListener('keydown',function(e){
+  if(e.key==='/'&&document.activeElement!==$('#q')&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$('#q').focus()}
+  if(e.key==='Escape'){if(document.activeElement===$('#q')){$('#q').value='';state.query='';applySearch();$('#q').blur()}
+    document.body.classList.remove('menu-open')}
+});
+window.addEventListener('scroll',onScroll,{passive:true});
+function readPalette(){var cs=getComputedStyle(document.body),g=function(n){return cs.getPropertyValue(n).trim()};
+  return {ink:g('--ink'),mut:g('--mut'),dim:g('--dim'),line:g('--line'),violet:g('--violet'),cyan:g('--cyan'),magenta:g('--magenta'),amber:g('--amber'),ok:g('--ok')}}
+var PAL={ink:'#fff',mut:'#aaa',dim:'#888',line:'#444',violet:'#7C5CFF',cyan:'#22D3EE',magenta:'#FF4D9D',amber:'#FFB020',ok:'#34D399'};
+function fmtNum(v){if(!isFinite(v))return '∞';var a=Math.abs(v);if(a>=1000)return v.toFixed(0);if(a>=10)return v.toFixed(1);if(a>=1)return v.toFixed(2);if(a===0)return '0';return v.toFixed(a<0.01?4:3)}
+function niceStep(range){var raw=range/6,p=Math.pow(10,Math.floor(Math.log10(raw))),n=raw/p;return (n<1.5?1:n<3?2:n<7?5:10)*p}
+function makePlot(cv){
+  var ctx=cv.getContext('2d'),P={cv:cv,ctx:ctx,w:300,h:220,pad:{l:42,r:16,t:16,b:26},box:{x0:-6,x1:6,y0:-3,y1:3},dirty:true};
+  P.resize=function(){var r=cv.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);
+    P.w=Math.max(260,r.width);P.h=Math.max(180,r.height);cv.width=Math.round(P.w*dpr);cv.height=Math.round(P.h*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);P.dirty=true};
+  P.X=function(x){return P.pad.l+(x-P.box.x0)/(P.box.x1-P.box.x0)*(P.w-P.pad.l-P.pad.r)};
+  P.Y=function(y){return P.pad.t+(P.box.y1-y)/(P.box.y1-P.box.y0)*(P.h-P.pad.t-P.pad.b)};
+  P.clear=function(){ctx.clearRect(0,0,P.w,P.h)};
+  P.clip=function(){ctx.save();ctx.beginPath();ctx.rect(P.pad.l,P.pad.t,P.w-P.pad.l-P.pad.r,P.h-P.pad.t-P.pad.b);ctx.clip()};
+  P.grid=function(sx,sy){ctx.save();ctx.strokeStyle=PAL.line;ctx.lineWidth=1;ctx.font='11px "JetBrains Mono",monospace';ctx.fillStyle=PAL.dim;
+    for(var x=Math.ceil(P.box.x0/sx)*sx;x<=P.box.x1+1e-9;x+=sx){var px=P.X(x);ctx.globalAlpha=Math.abs(x)<1e-9?0.9:0.4;
+      ctx.beginPath();ctx.moveTo(px,P.pad.t);ctx.lineTo(px,P.h-P.pad.b);ctx.stroke();ctx.globalAlpha=0.85;ctx.textAlign='center';ctx.fillText(fmtNum(x),px,P.h-P.pad.b+15)}
+    for(var y=Math.ceil(P.box.y0/sy)*sy;y<=P.box.y1+1e-9;y+=sy){var py=P.Y(y);ctx.globalAlpha=Math.abs(y)<1e-9?0.9:0.4;
+      ctx.beginPath();ctx.moveTo(P.pad.l,py);ctx.lineTo(P.w-P.pad.r,py);ctx.stroke();ctx.globalAlpha=0.85;ctx.textAlign='right';ctx.fillText(fmtNum(y),P.pad.l-6,py+4)}
+    ctx.restore()};
+  P.curve=function(fn,color,width,dash){ctx.save();ctx.strokeStyle=color;ctx.lineWidth=width||2.2;ctx.lineJoin='round';ctx.lineCap='round';
+    if(dash)ctx.setLineDash(dash);ctx.beginPath();var started=false,steps=Math.max(160,Math.floor(P.w));
+    for(var i=0;i<=steps;i++){var x=P.box.x0+(P.box.x1-P.box.x0)*i/steps,y=fn(x);
+      if(!isFinite(y)||Math.abs(y)>1e6){started=false;continue}
+      var px=P.X(x),py=P.Y(Math.max(P.box.y0-40,Math.min(P.box.y1+40,y)));
+      if(!started){ctx.moveTo(px,py);started=true}else ctx.lineTo(px,py)}
+    ctx.stroke();ctx.restore()};
+  P.dot=function(x,y,color,r){ctx.save();ctx.fillStyle=color;ctx.shadowColor=color;ctx.shadowBlur=10;ctx.beginPath();ctx.arc(P.X(x),P.Y(y),r||4.5,0,6.2832);ctx.fill();ctx.restore()};
+  P.label=function(txt,px,py,color){ctx.save();ctx.font='700 12px "JetBrains Mono",monospace';ctx.fillStyle=color;ctx.textAlign='left';ctx.fillText(txt,px,py);ctx.restore()};
+  return P;
+}
+function fact(n){var r=1;for(var i=2;i<=n;i++)r*=i;return r}
+function binomHalf(k){var p=1;for(var j=0;j<k;j++)p*=(0.5-j);return p/fact(k)}
+function taylorCoeffs(fn,a,n){var c=[],k,g,D;
+  if(fn==='sin'){for(k=0;k<=n;k++)c.push(Math.sin(a+k*Math.PI/2)/fact(k))}
+  else if(fn==='cos'){for(k=0;k<=n;k++)c.push(Math.cos(a+k*Math.PI/2)/fact(k))}
+  else if(fn==='exp'){for(k=0;k<=n;k++)c.push(Math.exp(a)/fact(k))}
+  else if(fn==='log'){c.push(Math.log(1+a));for(k=1;k<=n;k++)c.push(Math.pow(-1,k-1)/(k*Math.pow(1+a,k)))}
+  else if(fn==='geom'){for(k=0;k<=n;k++)c.push(1/Math.pow(1-a,k+1))}
+  else if(fn==='sqrt'){for(k=0;k<=n;k++)c.push(binomHalf(k)*Math.pow(1+a,0.5-k))}
+  else{D=1+a*a;g=[1/D];for(k=1;k<=n;k++)g.push(-(2*a*g[k-1]+(k>=2?g[k-2]:0))/D);c.push(Math.atan(a));for(k=1;k<=n;k++)c.push(g[k-1]/k)}
+  return c}
+var TFUN={sin:{f:Math.sin,label:'sin x',min:-3,max:3},cos:{f:Math.cos,label:'cos x',min:-3,max:3},exp:{f:Math.exp,label:'exp(x)',min:-2.5,max:2},
+  log:{f:function(x){return Math.log(1+x)},label:'ln(1+x)',min:-0.85,max:2.5},geom:{f:function(x){return 1/(1-x)},label:'1/(1-x)',min:-2,max:0.8},
+  sqrt:{f:function(x){return Math.sqrt(1+x)},label:'sqrt(1+x)',min:-0.85,max:3},atan:{f:Math.atan,label:'arctan x',min:-2.5,max:2.5}};
+var RFUN={sq:{f:function(x){return x*x},label:'x²'},sin:{f:Math.sin,label:'sin x'},exp:{f:Math.exp,label:'exp(x)'},
+  inv:{f:function(x){return 1/x},label:'1/x'},cube:{f:function(x){return x*x*x-3*x},label:'x³-3x'},
+  root:{f:function(x){return Math.sqrt(Math.max(0,x))},label:'sqrt(x)'},gauss:{f:function(x){return Math.exp(-x*x)},label:'exp(-x²)'}};
+var SEQS={inv:{f:function(n){return 1/n},L:0,label:'1/n'},e:{f:function(n){return Math.pow(1+1/n,n)},L:Math.E,label:'(1+1/n)^n'},
+  rat:{f:function(n){return n/(n+1)},L:1,label:'n/(n+1)'},alt:{f:function(n){return Math.pow(-1,n)/n},L:0,label:'(-1)^n/n'},
+  sinc:{f:function(n){return Math.sin(n)/n},L:0,label:'sin(n)/n'},rootdiff:{f:function(n){return Math.sqrt(n+1)-Math.sqrt(n)},L:0,label:'sqrt(n+1)-sqrt(n)'},
+  pow:{f:function(n){return n*n/Math.pow(2,n)},L:0,label:'n²/2^n'},nroot:{f:function(n){return Math.pow(n,1/n)},L:1,label:'n^(1/n)'},
+  rat2:{f:function(n){return (2*n*n+1)/(3*n*n-n)},L:2/3,label:'(2n²+1)/(3n²-n)'}};
+function simpson(f,a,b,m){m=m||1000;if(m%2)m++;var h=(b-a)/m,s=f(a)+f(b);for(var i=1;i<m;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3}
+var LABS=[];
+function buildLab(cfg){
+  var wrap=document.createElement('div');wrap.className='lab-panel';wrap.id='lab-'+cfg.id;
+  wrap.innerHTML='<div class="lab-head"><span class="kicker">'+cfg.tag+'</span><h3>'+cfg.title+'</h3><p>'+cfg.desc+'</p></div>'+
+   '<div class="lab-body"><div class="lab-canvas"><canvas></canvas><div class="readouts"></div></div>'+
+   '<div class="lab-ctl"><div class="ctl-title">בקרות · מתעדכן בזמן אמת</div><div class="ctls"></div><div class="lab-actions">'+
+   '<button class="btn sm" data-lab="reset">↺ איפוס</button><button class="btn sm" data-lab="rand">🎲 אקראי</button>'+
+   '<button class="btn sm" data-lab="shot">↓ הורדת תמונה</button>'+
+   '</div></div></div>';
+  $('#labList').appendChild(wrap);
+  var cv=$('canvas',wrap),P=makePlot(cv);
+  var L={id:cfg.id,el:wrap,P:P,visible:false,dirty:true,anim:false,t:0,state:Object.assign({},cfg.init),cfg:cfg,ro:$('.readouts',wrap),nCache:{}};
+  var ctls=$('.ctls',wrap);
+  cfg.controls.forEach(function(c){
+    var el=document.createElement('div');el.className='ctl';
+    if(c.t==='range'){
+      el.innerHTML='<div class="ctl-l"><span>'+c.label+'</span><b data-v="'+c.k+'"></b></div>'+
+        '<input type="range" min="'+c.min+'" max="'+c.max+'" step="'+c.step+'" value="'+L.state[c.k]+'" data-k="'+c.k+'">';
+      $('input',el).addEventListener('input',function(ev){L.state[c.k]=parseFloat(ev.target.value);if(cfg.on)cfg.on(L);L.sync();L.dirty=true});
+    }else if(c.t==='select'){
+      el.innerHTML='<div class="ctl-l"><span>'+c.label+'</span></div><select data-k="'+c.k+'">'+
+        c.opts.map(function(o){return '<option value="'+o[0]+'"'+(L.state[c.k]===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select>';
+      $('select',el).addEventListener('change',function(ev){L.state[c.k]=ev.target.value;L.nCache={};if(cfg.on)cfg.on(L);L.sync();L.dirty=true});
+    }else if(c.t==='toggle'){
+      el.innerHTML='<button type="button" class="sw'+(L.state[c.k]?' on':'')+'" data-k="'+c.k+'"><span>'+c.label+'</span><i></i></button>';
+      $('button',el).addEventListener('click',function(ev){L.state[c.k]=!L.state[c.k];ev.currentTarget.classList.toggle('on',L.state[c.k]);L.dirty=true});
+    }
+    ctls.appendChild(el);
+  });
+  L.sync=function(){cfg.controls.forEach(function(c){
+    if(c.t==='range'){var inp=$('input[data-k="'+c.k+'"]',ctls),b=$('b[data-v="'+c.k+'"]',ctls);
+      if(inp)inp.value=L.state[c.k];if(b)b.textContent=c.fmt?c.fmt(L.state[c.k]):String(L.state[c.k])}
+    else if(c.t==='select'){var sl=$('select[data-k="'+c.k+'"]',ctls);if(sl)sl.value=L.state[c.k]}
+    else if(c.t==='toggle'){var sw=$('button[data-k="'+c.k+'"]',ctls);if(sw)sw.classList.toggle('on',!!L.state[c.k])}
+  })};
+  L.resize=function(){P.resize()};
+  L.readout=function(pairs){L.ro.innerHTML=pairs.map(function(p){return '<div class="ro"><span>'+p[0]+'</span><b>'+p[1]+'</b></div>'}).join('')};
+  $('[data-lab="reset"]',wrap).onclick=function(){L.state=Object.assign({},cfg.init);L.nCache={};if(cfg.on)cfg.on(L);L.sync();L.dirty=true};
+  $('[data-lab="rand"]',wrap).onclick=function(){if(cfg.rand)cfg.rand(L);L.nCache={};L.sync();L.dirty=true};
+  $('[data-lab="shot"]',wrap).onclick=function(){try{var a=document.createElement('a');a.download='calc1-'+L.id+'.png';a.href=cv.toDataURL('image/png');a.click();toast('התמונה הורדה','↓')}catch(e){toast('הורדת התמונה נחסמה בדפדפן','!')}};
+  L.draw=function(){cfg.draw(L)};
+  L.tick=cfg.tick||null;
+  L.sync();L.resize();LABS.push(L);
+}
+function initLabs(){
+  buildLab({
+    id:'taylor',tag:'סימולציה 01',title:'פולינום טיילור מול הפונקציה',
+    desc:'בחרו פונקציה, מרכז פיתוח a וסדר n — וראו איך הפולינום נדבק לפונקציה והיכן השארית גדלה. הפס הכתום הוא השגיאה בין f ל‑Pₙ.',
+    init:{fn:'sin',n:5,a:0,x0:1.2,range:6,speed:1,err:true,grid:true,anim:false},
+    controls:[
+      {t:'select',k:'fn',label:'פונקציה',opts:[['sin','sin x'],['cos','cos x'],['exp','e^x'],['log','ln(1+x)'],['geom','1/(1-x)'],['sqrt','√(1+x)'],['atan','arctan x']]},
+      {t:'range',k:'n',label:'סדר הפולינום n',min:0,max:14,step:1},
+      {t:'range',k:'a',label:'מרכז הפיתוח a',min:-2,max:2,step:0.1,fmt:function(v){return v.toFixed(1)}},
+      {t:'range',k:'x0',label:'נקודת בדיקה x₀',min:-5,max:5,step:0.05,fmt:function(v){return v.toFixed(2)}},
+      {t:'range',k:'range',label:'טווח ציר x',min:2,max:12,step:0.5,fmt:function(v){return v.toFixed(2)}},
+      {t:'range',k:'speed',label:'מהירות אנימציה',min:0.25,max:3,step:0.25,fmt:function(v){return v.toFixed(2)}},
+      {t:'toggle',k:'err',label:'הצגת פס השגיאה'},
+      {t:'toggle',k:'grid',label:'רשת וצירים'},
+      {t:'toggle',k:'anim',label:'אנימציה: סריקת סדרים'}
+    ],
+    on:function(L){var f=TFUN[L.state.fn];L.state.a=Math.max(f.min,Math.min(f.max,L.state.a))},
+    rand:function(L){var ks=Object.keys(TFUN);L.state.fn=ks[Math.floor(Math.random()*ks.length)];var f=TFUN[L.state.fn];
+      L.state.a=Math.round((Math.max(-1,f.min)+Math.random()*(Math.min(1,f.max)-Math.max(-1,f.min)))*10)/10;
+      L.state.n=1+Math.floor(Math.random()*11);L.state.x0=Math.round((L.state.a+(Math.random()-0.5)*3)*20)/20},
+    tick:function(L){
+      if(!L.state.anim)return;
+      L.t+=0.012*L.state.speed;
+      var nn=Math.floor((Math.sin(L.t)*0.5+0.5)*14.99);
+      if(nn!==L.state.n){L.state.n=nn;L.sync();L.dirty=true}
+    },
+    draw:function(L){
+      var s=L.state,P=L.P,ctx=P.ctx,F=TFUN[s.fn],a=Math.max(F.min,Math.min(F.max,s.a)),c=taylorCoeffs(s.fn,a,s.n);
+      var poly=function(x){var d=x-a,sum=0,p=1;for(var k=0;k<c.length;k++){sum+=c[k]*p;p*=d}return sum};
+      P.box={x0:a-s.range,x1:a+s.range,y0:-1.7,y1:1.7};
+      if(s.fn==='exp')P.box={x0:a-s.range*0.7,x1:a+s.range*0.7,y0:-1,y1:8};
+      if(s.fn==='sqrt')P.box={x0:Math.max(-1,a-s.range*0.6),x1:a+s.range*0.8,y0:-0.5,y1:3.5};
+      if(s.fn==='geom')P.box={x0:a-s.range*0.5,x1:a+s.range*0.5,y0:-4,y1:5};
+      P.clear();
+      if(s.grid)P.grid(niceStep(P.box.x1-P.box.x0),niceStep(P.box.y1-P.box.y0));
+      P.clip();
+      var sx0=Math.max(P.box.x0,Math.min(P.box.x1,s.x0));
+      if(s.err){
+        ctx.save();ctx.fillStyle=PAL.amber;ctx.globalAlpha=0.18;
+        ctx.beginPath();var steps=Math.max(180,Math.floor(P.w)),i,x,y;
+        for(i=0;i<=steps;i++){x=P.box.x0+(P.box.x1-P.box.x0)*i/steps;y=F.f(x);if(!isFinite(y))y=0;
+          y=Math.max(P.box.y0-2,Math.min(P.box.y1+2,y));if(i===0)ctx.moveTo(P.X(x),P.Y(y));else ctx.lineTo(P.X(x),P.Y(y))}
+        for(i=steps;i>=0;i--){x=P.box.x0+(P.box.x1-P.box.x0)*i/steps;y=poly(x);if(!isFinite(y))y=0;
+          y=Math.max(P.box.y0-2,Math.min(P.box.y1+2,y));ctx.lineTo(P.X(x),P.Y(y))}
+        ctx.closePath();ctx.fill();ctx.restore();
+      }
+      P.curve(F.f,PAL.cyan,2.6);
+      P.curve(poly,PAL.magenta,2.4,[6,4]);
+      P.dot(a,F.f(a),PAL.amber,5.5);
+      var fv=F.f(sx0),pv=poly(sx0),ev=Math.abs(fv-pv);
+      if(isFinite(fv)){ctx.save();ctx.strokeStyle=PAL.dim;ctx.lineWidth=1.2;ctx.setLineDash([4,4]);
+        ctx.beginPath();ctx.moveTo(P.X(sx0),P.pad.t);ctx.lineTo(P.X(sx0),P.h-P.pad.b);ctx.stroke();ctx.restore();
+        P.dot(sx0,fv,PAL.magenta,4.5);P.dot(sx0,pv,PAL.cyan,3.5)}
+      ctx.restore();
+      P.label('P'+s.n,P.w/2+12,P.pad.t+18,PAL.magenta);
+      P.label('f',P.w-P.pad.r-18,P.pad.t+18,PAL.cyan);
+      L.readout([['f(x₀)',fmtNum(fv)],['Pₙ(x₀)',fmtNum(pv)],['שגיאה',ev<1e-5?ev.toExponential(2):fmtNum(ev)],['מרכז a',fmtNum(a)],['סדר n',String(s.n)]]);
+    }
+  });
+  buildLab({
+    id:'riemann',tag:'סימולציה 02',title:'סכומי רימן מתכנסים לאינטגרל',
+    desc:'הגדילו את מספר המלבנים n וצפו בסכום מתקרב לערך המדויק. אפשר לבחור דגימה בקצה שמאל, ימין, אמצע או טרפזים.',
+    init:{fn:'sq',method:'mid',a:0,b:2,n:12,speed:1,showExact:true,grid:true,anim:false},
+    controls:[
+      {t:'select',k:'fn',label:'פונקציה',opts:[['sq','x²'],['sin','sin x'],['exp','e^x'],['inv','1/x'],['cube','x³−3x'],['root','√x'],['gauss','e^(−x²)']]},
+      {t:'select',k:'method',label:'שיטת הדגימה',opts:[['mid','נקודת אמצע'],['left','קצה שמאלי'],['right','קצה ימני'],['trap','טרפזים']]},
+      {t:'range',k:'n',label:'מספר תת-קטעים n',min:1,max:120,step:1},
+      {t:'range',k:'a',label:'גבול תחתון a',min:-3,max:3,step:0.1,fmt:function(v){return v.toFixed(1)}},
+      {t:'range',k:'b',label:'גבול עליון b',min:-2,max:5,step:0.1,fmt:function(v){return v.toFixed(1)}},
+      {t:'range',k:'speed',label:'מהירות אנימציה',min:0.25,max:3,step:0.25,fmt:function(v){return v.toFixed(2)}},
+      {t:'toggle',k:'showExact',label:'הצגת השטח המדויק'},
+      {t:'toggle',k:'grid',label:'רשת וצירים'},
+      {t:'toggle',k:'anim',label:'אנימציה: הגדלת n'}
+    ],
+    on:function(L){if(L.state.fn==='inv'){L.state.a=Math.max(0.2,L.state.a);L.state.b=Math.max(L.state.a+0.2,L.state.b)}
+      if(L.state.fn==='root'){L.state.a=Math.max(0,L.state.a)}if(L.state.b<=L.state.a+0.15)L.state.b=L.state.a+0.5},
+    rand:function(L){var ks=Object.keys(RFUN);L.state.fn=ks[Math.floor(Math.random()*ks.length)];
+      L.state.a=L.state.fn==='inv'?0.5:L.state.fn==='root'?0:Math.round((Math.random()*2-1)*10)/10;
+      L.state.b=Math.round((L.state.a+1+Math.random()*2.5)*10)/10;L.state.n=3+Math.floor(Math.random()*40)},
+    tick:function(L){
+      if(!L.state.anim)return;
+      L.t+=0.01*L.state.speed;
+      var nn=1+Math.floor((Math.sin(L.t)*0.5+0.5)*119.99);
+      if(nn!==L.state.n){L.state.n=nn;L.sync();L.dirty=true}
+    },
+    draw:function(L){
+      var s=L.state,P=L.P,ctx=P.ctx,F=RFUN[s.fn],a=s.a,b=Math.max(a+0.15,s.b),n=Math.max(1,Math.round(s.n));
+      var y0=0,y1=0,i,x,y;
+      for(i=0;i<=120;i++){x=a+(b-a)*i/120;y=F.f(x);if(!isFinite(y))continue;y0=Math.min(y0,y);y1=Math.max(y1,y)}
+      var dy=Math.max(0.5,y1-y0);
+      P.box={x0:a-(b-a)*0.12,x1:b+(b-a)*0.12,y0:y0-dy*0.22,y1:y1+dy*0.22};
+      P.clear();
+      if(s.grid)P.grid(niceStep(P.box.x1-P.box.x0),niceStep(P.box.y1-P.box.y0));
+      P.clip();
+      var dx=(b-a)/n,sum=0;
+      if(s.showExact){
+        ctx.save();ctx.fillStyle=PAL.cyan;ctx.globalAlpha=0.14;ctx.beginPath();
+        ctx.moveTo(P.X(a),P.Y(0));
+        for(i=0;i<=180;i++){x=a+(b-a)*i/180;y=F.f(x);if(!isFinite(y))y=0;ctx.lineTo(P.X(x),P.Y(y))}
+        ctx.lineTo(P.X(b),P.Y(0));ctx.closePath();ctx.fill();ctx.restore();
+      }
+      ctx.save();
+      for(i=0;i<n;i++){
+        var xl=a+i*dx,xr=xl+dx;
+        if(s.method==='trap'){
+          var yl=F.f(xl),yr=F.f(xr);if(!isFinite(yl))yl=0;if(!isFinite(yr))yr=0;
+          sum+=0.5*(yl+yr)*dx;
+          ctx.fillStyle=sum>=0?PAL.violet:PAL.magenta;ctx.globalAlpha=0.35;
+          ctx.beginPath();ctx.moveTo(P.X(xl),P.Y(0));ctx.lineTo(P.X(xl),P.Y(yl));ctx.lineTo(P.X(xr),P.Y(yr));ctx.lineTo(P.X(xr),P.Y(0));ctx.closePath();ctx.fill();
+          ctx.globalAlpha=0.75;ctx.strokeStyle=PAL.violet;ctx.lineWidth=1;ctx.stroke();
+        }else{
+          var xs=s.method==='left'?xl:s.method==='right'?xr:(xl+xr)/2;
+          var ys=F.f(xs);if(!isFinite(ys))ys=0;sum+=ys*dx;
+          ctx.fillStyle=ys>=0?PAL.violet:PAL.magenta;ctx.globalAlpha=0.35;
+          var px=P.X(xl),pw=P.X(xr)-px,py=P.Y(Math.max(0,ys)),ph=Math.abs(P.Y(ys)-P.Y(0));
+          ctx.fillRect(px,py,pw,ph);ctx.globalAlpha=0.75;ctx.strokeStyle=PAL.violet;ctx.lineWidth=n>60?0.4:1;ctx.strokeRect(px,py,pw,ph);
+        }
+      }
+      ctx.restore();
+      P.curve(F.f,PAL.cyan,2.6);
+      ctx.restore();
+      var exact=simpson(F.f,a,b,400),err=Math.abs(sum-exact);
+      L.readout([['סכום רימן',fmtNum(sum)],['אינטגרל מדויק',fmtNum(exact)],['שגיאה',err<1e-5?err.toExponential(2):fmtNum(err)],['Δx',fmtNum(dx)],['n',String(n)]]);
+    }
+  });
+  buildLab({
+    id:'eps',tag:'סימולציה 03',title:'הגדרת ε–N של גבול סדרה',
+    desc:'שנו את ε וראו איך רצועת הגבול מתכווצת, ומאיזה אינדקס N כל אברי הסדרה נכנסים ונשארים בתוכה.',
+    init:{seq:'inv',eps:0.15,nmax:40,speed:1,band:true,showN:true,grid:true,anim:false},
+    controls:[
+      {t:'select',k:'seq',label:'הסדרה aₙ',opts:[['inv','1/n'],['e','(1+1/n)ⁿ'],['rat','n/(n+1)'],['alt','(−1)ⁿ/n'],['sinc','sin(n)/n'],['rootdiff','√(n+1)−√n'],['pow','n²/2ⁿ'],['nroot','n^(1/n)'],['rat2','(2n²+1)/(3n²−n)']]},
+      {t:'range',k:'eps',label:'ε (רוחב הרצועה)',min:0.01,max:0.5,step:0.01,fmt:function(v){return v.toFixed(2)}},
+      {t:'range',k:'nmax',label:'כמה איברים להציג',min:10,max:120,step:5},
+      {t:'range',k:'speed',label:'מהירות אנימציה',min:0.25,max:3,step:0.25,fmt:function(v){return v.toFixed(2)}},
+      {t:'toggle',k:'band',label:'רצועת L ± ε'},
+      {t:'toggle',k:'showN',label:'סימון האינדקס N'},
+      {t:'toggle',k:'grid',label:'רשת וצירים'},
+      {t:'toggle',k:'anim',label:'אנימציה: הקטנת ε'}
+    ],
+    rand:function(L){var ks=Object.keys(SEQS);L.state.seq=ks[Math.floor(Math.random()*ks.length)];
+      L.state.eps=Math.round((0.03+Math.random()*0.3)*100)/100;L.state.nmax=20+Math.floor(Math.random()*80)},
+    tick:function(L){
+      if(!L.state.anim)return;
+      L.t+=0.012*L.state.speed;
+      // תיקון: סריקת כל טווח הסרגל [0.01, 0.50] במלואו
+      var ee=0.01+(Math.sin(L.t)*0.5+0.5)*(0.5-0.01);
+      ee=Math.round(ee*100)/100;
+      if(ee!==L.state.eps){L.state.eps=ee;L.sync();L.dirty=true}
+    },
+    draw:function(L){
+      var s=L.state,P=L.P,ctx=P.ctx,S=SEQS[s.seq],NMAX=Math.round(s.nmax),eps=s.eps;
+      var k=s.seq+'|'+eps.toFixed(2),N=L.nCache[k];
+      if(N===undefined){
+        var tail=new Array(602),i,bad=0;
+        for(i=1;i<=600;i++)tail[i]=Math.abs(S.f(i)-S.L)>=eps;
+        for(i=600;i>=1;i--)if(tail[i]){bad=i;break}
+        N=bad;L.nCache[k]=N;
+      }
+      var y0=S.L-eps,y1=S.L+eps,j;
+      for(j=1;j<=NMAX;j++){var vv=S.f(j);if(isFinite(vv)){y0=Math.min(y0,vv);y1=Math.max(y1,vv)}}
+      var dy=Math.max(0.25,y1-y0);
+      P.box={x0:0,x1:NMAX+1,y0:y0-dy*0.18,y1:y1+dy*0.18};
+      P.clear();
+      if(s.grid)P.grid(niceStep(P.box.x1-P.box.x0),niceStep(P.box.y1-P.box.y0));
+      P.clip();
+      if(s.band){
+        ctx.save();ctx.fillStyle=PAL.ok;ctx.globalAlpha=0.14;
+        ctx.fillRect(P.X(0),P.Y(S.L+eps),P.X(NMAX+1)-P.X(0),P.Y(S.L-eps)-P.Y(S.L+eps));
+        ctx.restore();
+      }
+      ctx.save();ctx.strokeStyle=PAL.ok;ctx.lineWidth=1.8;ctx.setLineDash([6,4]);
+      ctx.beginPath();ctx.moveTo(P.X(0),P.Y(S.L));ctx.lineTo(P.X(NMAX+1),P.Y(S.L));ctx.stroke();ctx.restore();
+      if(s.showN&&N>0&&N<=NMAX){
+        ctx.save();ctx.strokeStyle=PAL.amber;ctx.lineWidth=2;ctx.setLineDash([4,4]);
+        ctx.beginPath();ctx.moveTo(P.X(N),P.pad.t);ctx.lineTo(P.X(N),P.h-P.pad.b);ctx.stroke();ctx.restore();
+        P.label('N='+N,P.X(N)+6,P.pad.t+16,PAL.amber);
+      }
+      for(j=1;j<=NMAX;j++){
+        var val=S.f(j),inside=Math.abs(val-S.L)<eps;
+        P.dot(j,val,inside?PAL.cyan:PAL.magenta,NMAX>70?2.8:3.8);
+      }
+      ctx.restore();
+      var at=N>0?S.f(N+1):S.f(1);
+      L.readout([['גבול L',fmtNum(S.L)],['ε',eps.toFixed(2)],['N שנמצא',N>=600?'>600':String(N)],['aₙ₊₁ ב-N',fmtNum(at)],['טווח',String(NMAX)]]);
+    }
+  });
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){
+    var L=LABS.filter(function(x){return x.el===en.target})[0];
+    if(L){L.visible=en.isIntersecting;if(L.visible)L.dirty=true}
+  })},{threshold:0.05});
+  LABS.forEach(function(L){io.observe(L.el)});
+}
+function initHero(){
+  var cv=$('#heroCv');if(!cv)return;
+  var P=makePlot(cv),t=0;P.box={x0:-0.4,x1:6.6,y0:-1.55,y1:1.55};P.pad={l:28,r:16,t:16,b:22};
+  function draw(){
+    P.clear();P.grid(1,0.5);P.clip();
+    var ctx=P.ctx,x0=0.45+((Math.sin(t*0.7)+1)/2)*5.2,y0=Math.sin(x0),m=Math.cos(x0);
+    ctx.save();ctx.fillStyle=PAL.cyan;ctx.globalAlpha=0.14;ctx.beginPath();ctx.moveTo(P.X(0),P.Y(0));
+    for(var i=0;i<=120;i++){var x=x0*i/120;ctx.lineTo(P.X(x),P.Y(Math.sin(x)))}
+    ctx.lineTo(P.X(x0),P.Y(0));ctx.closePath();ctx.fill();ctx.restore();
+    P.curve(Math.sin,PAL.cyan,2.6);
+    P.curve(function(x){return y0+m*(x-x0)},PAL.magenta,2,[7,5]);
+    P.dot(x0,y0,PAL.amber,6);
+    ctx.restore();
+    P.label('f(x)=sin x',P.pad.l+10,P.pad.t+18,PAL.cyan);
+    P.label("f'("+fmtNum(x0)+')='+fmtNum(m),P.w-165,P.pad.t+18,PAL.magenta);
+    P.label('∫₀ˣ sin t dt = '+fmtNum(1-Math.cos(x0)),P.w-165,P.pad.t+36,PAL.amber);
+  }
+  P.resize();window.__hero={resize:function(){P.resize();draw()},dirty:true};
+  var io=new IntersectionObserver(function(es){window.__hero.vis=es[0].isIntersecting},{threshold:0.05});
+  io.observe(cv);
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  (function loop(){
+    if(window.__hero.vis!==false){if(!reduce)t+=0.012;draw()}
+    requestAnimationFrame(loop);
+  })();
+}
+function startLoop(){
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  (function frame(){
+    LABS.forEach(function(L){
+      if(!L.visible)return;
+      if(!reduce&&L.tick)L.tick(L);
+      if(L.dirty){L.dirty=false;L.draw()}
+    });
+    requestAnimationFrame(frame);
+  })();
+}
+function initReveal(){
+  var els=$$('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:0.1});
+  els.forEach(function(e,i){e.style.transitionDelay=(i*70)+'ms';io.observe(e)});
+}
+function boot(){
+  var savedTheme=LS.get('theme','dark');document.body.dataset.theme=savedTheme;$('#themeBtn').textContent=savedTheme==='dark'?'🌙':'☀';
+  var savedFs=LS.get('fs',null);if(savedFs)document.documentElement.style.setProperty('--fs',String(savedFs));
+  PAL=readPalette();
+  buildStatic();syncQuizToggle();buildIndex();refreshProgress();initLabs();initHero();initReveal();startLoop();onScroll();
+  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){LABS.forEach(function(L){L.resize();L.dirty=true});if(window.__hero)window.__hero.resize()},120)});
+  if(window.renderMathInElement){mathify(document.body)}
+  else{var tries=0,tm=setInterval(function(){tries++;if(window.renderMathInElement){clearInterval(tm);mathify(document.body)}else if(tries>30)clearInterval(tm)},200)}
+}
+try{boot()}catch(err){
+  var b=document.createElement('div');b.className='boot-error';
+  b.textContent='שגיאת אתחול: '+err.message;document.body.appendChild(b);
+  if(window.console)console.error(err);
+}
+})();
+</script>
+</body>
+</html>
